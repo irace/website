@@ -2,6 +2,7 @@
 layout: post
 title: Libraries we didn’t need
 permalink: unneeded-libraries
+hidden: true
 date: 2016-06-27
 ---
 

@@ -2,6 +2,7 @@
 layout: post
 title: Nice and smart people
 permalink: nice
+hidden: true
 date: 2016-06-22
 ---
 

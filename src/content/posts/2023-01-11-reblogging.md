@@ -2,6 +2,7 @@
 layout: post
 title: Reblogging
 permalink: reblogging
+hidden: true
 date: 2023-01-11
 image: http://irace.me/images/reblogging/blogger.png
 ---
