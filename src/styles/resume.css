@@ -69,9 +69,16 @@ h2 {
   padding-bottom: 5px;
 }
 h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   font-size: 22px;
   line-height: 1.25;
-  margin: 0 0 6px;
+  margin: 0 0 9px;
+}
+h3 img {
+  object-fit: contain;
+  border-radius: 5px;
 }
 section + section {
   margin-top: 24px;
@@ -164,6 +171,11 @@ section {
   h3 {
     font-size: 14pt;
     margin-bottom: 3pt;
+  }
+  h3 img {
+    width: 17pt;
+    height: 17pt;
+    border-radius: 2pt;
   }
   h4 {
     font-size: 11pt;
