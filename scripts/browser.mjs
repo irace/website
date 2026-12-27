@@ -72,9 +72,25 @@ try {
       );
       assert.deepEqual(missing, [], path);
       if (samples.includes(path)) {
-        const nav = await page.locator("header nav").boundingBox();
-        navPosition ??= nav.x;
-        assert.equal(nav.x, navPosition, path + " navigation moved");
+        if (path === "/resume/") {
+          assert.equal(await page.locator("nav,footer").count(), 0);
+          assert.equal(
+            await page
+              .locator("h2")
+              .first()
+              .innerText()
+              .then((t) => t.toLowerCase()),
+            "experience",
+          );
+        } else {
+          const nav = await page.locator("header nav").boundingBox();
+          navPosition ??= nav.x;
+          assert.equal(nav.x, navPosition, path + " navigation moved");
+        }
+        if (path === "/") {
+          assert.equal(await page.locator(".latest .continue").count(), 1);
+          assert.equal(await page.locator(".latest .footnotes").count(), 0);
+        }
         await page.evaluate(
           () =>
             new Promise((r) =>

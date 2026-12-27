@@ -3,9 +3,10 @@ import Layout from "../layouts/Layout.astro";
 import Entries from "../components/Entries";
 import Skyline from "../components/Skyline";
 import Mark from "../components/Mark.astro";
-import { posts } from "../posts";
-import Post from "../components/Post.astro";
+import { posts, formatDate } from "../posts";
+
 const all = await posts();
+const latest = all[0];
 const selected = ["reblogging", "phish", "generalism", "reading"].map((slug) =>
   all.find((p) => p.permalink === slug)!,
 );
@@ -24,16 +25,32 @@ const selected = ["reblogging", "phish", "generalism", "reading"].map((slug) =>
     </div>
     <Skyline />
   </div>
-  {/* Keep original homepage footnote links useful when a new post takes over. */}
-  {all[0].permalink !== "vibe" &&
-    ["fn:1", "fn:2", "fnref:1", "fnref:2"]
-      .filter((id) => !all[0].html.includes('id="' + id + '"'))
-      .map((id) => (
-        <a class="old-note" id={id} href={"/vibe#" + id}>
-          Open footnote {id.split(":")[1]} in “Tim, don’t kill my vibe” →
-        </a>
-      ))}
-  <Post post={all[0]} featured />
+  {["fn:1", "fn:2", "fnref:1", "fnref:2"].map((id) => (
+    <a class="old-note" id={id} href={"/vibe#" + id}>
+      Open footnote {id.split(":")[1]} in “Tim, don’t kill my vibe” →
+    </a>
+  ))}
+  <section class="latest">
+    <h2>
+      <Mark name="pen" />
+      Latest writing
+    </h2>
+    <article>
+      <h3>
+        <a href={latest.url}>{latest.title}</a>
+      </h3>
+      <p class="meta">
+        <time datetime={latest.date.toISOString()}>
+          {formatDate(latest.date)}
+        </time>{" "}
+        · {latest.minutes} min read
+      </p>
+      <p>{latest.excerpt ?? latest.summary}</p>
+      <a class="continue" href={latest.url}>
+        Continue reading →
+      </a>
+    </article>
+  </section>
   <section class="selections">
     <h2>
       <Mark name="star" />

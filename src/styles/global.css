@@ -129,7 +129,9 @@ h2 a {
 }
 h2 a {
   margin-left: auto;
-  font: 500 14px system-ui, sans-serif;
+  font:
+    500 14px system-ui,
+    sans-serif;
   letter-spacing: 0;
 }
 .entries {
@@ -152,7 +154,9 @@ small,
 footer,
 figcaption {
   color: var(--quiet);
-  font: 400 14px/1.55 system-ui, sans-serif;
+  font:
+    400 14px/1.55 system-ui,
+    sans-serif;
   letter-spacing: 0;
   font-variant-numeric: tabular-nums;
 }
@@ -302,21 +306,43 @@ pre code {
   text-size-adjust: 100%;
   -webkit-text-size-adjust: 100%;
 }
-.featured,
+.latest,
 .selections {
-  max-width: 670px;
-  margin: 48px auto 0;
-  border-top: 1px solid var(--rule);
-  padding-top: 40px;
+  margin: 44px auto 0;
 }
-.featured > h2:first-child {
-  font-size: clamp(34px, 4vw, 44px);
-  margin: 0;
-  line-height: 1.13;
+.latest h2 {
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--rule);
 }
-.featured > h2:first-child a {
+.latest article {
+  margin-top: 21px;
+  font: 20px/1.55 var(--serif);
+}
+.latest h3 {
+  font: 600 clamp(28px, 4vw, 36px)/1.16 var(--serif);
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.latest h3 a {
   color: inherit;
-  letter-spacing: inherit;
+  text-decoration: none;
+}
+.latest h3 a:hover {
+  color: var(--accent);
+}
+.latest .meta {
+  margin: 8px 0 14px;
+}
+.latest .continue {
+  display: inline-block;
+  margin-top: 12px;
+  font:
+    500 15px system-ui,
+    sans-serif;
+  text-decoration: none;
+}
+.latest .continue:hover {
+  text-decoration: underline;
 }
 .centered-tweet {
   text-align: left;
@@ -329,10 +355,12 @@ pre code {
   margin-bottom: 0.5em;
 }
 @media (max-width: 660px) {
-  .featured,
+  .latest article {
+    font-size: 18px;
+  }
+  .latest,
   .selections {
     margin-top: 34px;
-    padding-top: 30px;
   }
 }
 

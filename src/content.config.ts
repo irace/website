@@ -9,6 +9,7 @@ export const collections = {
       date: z.coerce.date(),
       permalink: z.string().regex(/^[a-z0-9+-]+$/),
       image: z.string().optional(),
+      excerpt: z.string().optional(),
       "date-updated": z.coerce.date().optional(),
     }),
   }),
