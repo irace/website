@@ -5,9 +5,10 @@ html {
   background: #eef0f2;
   color: #191c20;
   font:
-    16px/1.48 Georgia,
-    "Times New Roman",
-    serif;
+    16px/1.5 system-ui,
+    -apple-system,
+    "Segoe UI",
+    sans-serif;
 }
 body {
   margin: 0;
@@ -39,9 +40,8 @@ h1 {
   justify-content: center;
   gap: 4px 0;
   margin: 10px 0 24px;
-  font:
-    14px/1.4 Arial,
-    sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
 }
 .contact > * {
   padding: 0 14px;
@@ -59,9 +59,8 @@ a:hover {
   text-decoration-color: currentColor;
 }
 h2 {
-  font:
-    700 14px/1.4 Arial,
-    sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
   text-transform: uppercase;
   letter-spacing: 0.12em;
   border-bottom: 1.5px solid;
@@ -91,15 +90,15 @@ h4 {
   gap: 2px 14px;
   margin: 14px 0 5px;
   font-size: 17px;
-  font-style: italic;
+  font-weight: 600;
 }
 h3 + h4 {
   margin-top: 0;
 }
 h4 span {
-  font:
-    normal 14px/1.4 Arial,
-    sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.4;
   white-space: nowrap;
   color: #353b40;
 }
@@ -117,6 +116,61 @@ ul + p {
 }
 section {
   scroll-margin-top: 20px;
+}
+.sample {
+  margin: 20px 0 0;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.sample img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+.testimonial {
+  border-left: 3px solid #635bff;
+  padding-left: 16px;
+}
+.testimonial blockquote {
+  margin: 0 0 5px;
+  font-size: 16px;
+}
+.launch {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  text-decoration: none;
+}
+.launch img {
+  width: 108px;
+}
+.launch strong {
+  display: block;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  margin-bottom: 4px;
+}
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  align-items: center;
+}
+.gallery figcaption {
+  grid-column: 1/-1;
+}
+@media screen and (max-width: 560px) {
+  .gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .gallery a:first-child {
+    grid-column: 1/-1;
+  }
+  .launch img {
+    width: 86px;
+  }
 }
 @media screen and (max-width: 850px) {
   main {
@@ -142,6 +196,9 @@ section {
   }
 }
 @media print {
+  .sample {
+    display: none;
+  }
   @page {
     size: letter;
     margin: 0.55in 0.65in;
