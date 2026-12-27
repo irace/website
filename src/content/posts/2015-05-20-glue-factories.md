@@ -23,7 +23,7 @@ final class ObjectFactory {
 }
 ```
 
-The `ObjectFactory` class might look somewhat pointless, but it serves an important role: <mark>it keeps our Object class extremely testable.</mark> The factory class itself is merely configuration – glue code, if you will. There’s nothing there to test, but it allows `Object` to take all of its inputs in its constructor which makes _it_ trivial to test.
+The `ObjectFactory` class might look somewhat pointless, but it serves an important role: <mark>it keeps our Object class extremely testable.</mark> The factory class itself is merely configuration—glue code, if you will. There’s nothing there to test, but it allows `Object` to take all of its inputs in its constructor which makes _it_ trivial to test.
 
 In iOS development, we don’t have this same deployment concern (sadly, changing a value in a running production application isn’t as easy as swapping one config file out for another). But that doesn’t mean there aren’t cases in which the factory pattern can help yield similar benefits when it comes to keeping your classes decoupled and flexible.
 
@@ -45,7 +45,7 @@ final class AuthenticationController {
 }
 ```
 
-Shared instances aren’t bad in and of themselves – there could be a perfectly valid reason for only having a single `APIClient` instance in a given application. What *is* bad is [when classes throughout your application *know* that they’re accessing a single instance](http://blog.segiddins.me/2014/10/05/why-i-never-write-singletons/), as the result of using some global accessor to grab this reference.
+Shared instances aren’t bad in and of themselves—there could be a perfectly valid reason for only having a single `APIClient` instance in a given application. What *is* bad is [when classes throughout your application *know* that they’re accessing a single instance](http://blog.segiddins.me/2014/10/05/why-i-never-write-singletons/), as the result of using some global accessor to grab this reference.
 
 It’d be pretty hard to write a test for this controller. Ideally, you’d pass API client, Core Data controller, and keychain instances into something that looks more like:
 
@@ -105,7 +105,7 @@ final class AuthenticationControllerTest: XCTest {
 
 Rather than a separate factory class, could we simply give our object a new class method or convenience initializer that returns a configured instance? Or configure our object’s constructor with shared instances using Swift default parameters? These approaches would help with testability but not portability. By breaking out a separate class, the authentication controller itself can now be moved into a framework, while the factory class stays specific to our application.[^1] The framework remains generic and oblivious to the existence of our application’s global accesors.
 
-Let’s assume that – despite how nice it’d be – that it isn’t practical at this point in time for us to rewrite our application to make it particularly easy to get rid of all of these `sharedInstance` accessors. <mark>Introducing a factory is an easy way to avoid reworking our application to go all-in on dependency injection, but still keep our class’s logic isolated and testable.</mark>
+Let’s assume that—despite how nice it’d be—that it isn’t practical at this point in time for us to rewrite our application to make it particularly easy to get rid of all of these `sharedInstance` accessors. <mark>Introducing a factory is an easy way to avoid reworking our application to go all in on dependency injection, but still keep our class’s logic isolated and testable.</mark>
 
 ```swift
 final class AuthenticationControllerFactory {

@@ -7,7 +7,7 @@ date: 2014-01-02
 
 <h2><a id="packages">Packages</a></h2>
 
-One of Objective-C's biggest annoyances is the lack of proper namespacing. It's hard to believe, after years of programming in other languages, that I now prefix _every class name I ever type_ with a two if not three-character code.
+One of Objective-C's biggest annoyances is the lack of proper namespacing. It's hard to believe, after years of programming in other languages, that I now prefix _every class name I ever type_ with a two- if not three-character code.
 
 Java solves this problem by grouping classes together in units known as [packages](http://en.wikipedia.org/wiki/Java_package). At the top of a class file, the package that the class belongs to is declared, in reverse DNS format:
 
@@ -15,13 +15,13 @@ Java solves this problem by grouping classes together in units known as [package
 package com.tumblr.models;
 ```
 
-Once included in a package, the class's name can be something totally generic, like `Post`. When one class imports another, it does so using the fully-qualified name:
+Once included in a package, the class's name can be something totally generic, like `Post`. When one class imports another, it does so using the fully qualified name:
 
 ```java
 import com.tumblr.models.Post;
 ```
 
-If a class imports more than one `Post` class, the fully-qualified name is again used to avoid ambiguity when declaring and instantiating:
+If a class imports more than one `Post` class, the fully qualified name is again used to avoid ambiguity when declaring and instantiating:
 
 ```java
 com.tumblr.models.Post post = new com.tumblr.models.Post();
@@ -57,7 +57,7 @@ class IntegerArrayList extends ArrayList<Integer> {
 }
 ```
 
-In this case, there's no need to re-declare `get` or `add` to specify the argument or return types. Trying to pass or return return something other than an `Integer` will result in a compiler error.
+In this case, there's no need to redeclare `get` or `add` to specify the argument or return types. Trying to pass or return return something other than an `Integer` will result in a compiler error.
 
 Java even supports type wildcards, which allow a type argument to specify either a lower or upper bound:
 
@@ -70,7 +70,7 @@ It's worth noting that generics in Java are simply a compile-time construct, whi
 
 <h2><a id="annotations">Annotations</a></h2>
 
-[Annotations](http://en.wikipedia.org/wiki/Java_annotation) are a great feature that allows metadata to be added to classes, methods, variables, parameters, and packages. Annotations can be both used by developer tools at compile-time as well as at run-time, by your code itself.
+[Annotations](http://en.wikipedia.org/wiki/Java_annotation) are a great feature that allows metadata to be added to classes, methods, variables, parameters, and packages. Annotations can be both used by developer tools at compile time as well as at runtime, by your code itself.
 
 First, let's use an annotation to tell the compiler that we're overriding a method that belongs on our superclass (don't be confused by the `@` symbol which obviously has [all sorts of meanings](http://nshipster.com/at-compiler-directives/) in Objective-C but is only used for annotations in Java):
 

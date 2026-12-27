@@ -20,14 +20,14 @@ It’s an incredibly exciting time to be a software developer. The emergence of 
 In this paper, I’ll compare and contrast native applications, mobile web applications, and a few approaches that blur the lines between the two.
 
 ## Native applications
-Native development kits allow one to build mobile applications that are performant, can access all of a device’s API points, and have a familiar look-and-feel. Access to a mobile device’s camera, microphone, and address book, to name just a few, is provided by its native SDK. Native applications are unique in being able to seamlessly integrate these features[^1].
+Native development kits allow one to build mobile applications that are performant, can access all of a device’s API points, and have a familiar look and feel. Access to a mobile device’s camera, microphone, and address book, to name just a few, is provided by its native SDK. Native applications are unique in being able to seamlessly integrate these features[^1].
 
 [^1]: The HTML5 specification provides web applications with some functionality that was previously only available through native SDKs, like geolocation and local storage, but there are and will continue to be gaps and varying degrees of browser support.
 
 From a user experience point of view, native UI frameworks can be leveraged to build applications that are both aesthetically pleasing and intuitive. There’s a case to be made that mobile applications shouldn’t look and function the same on every platform; users of a mobile operating system acquire a sense of familiarity with the gestures, controls, and paradigms that are specific to that platform, and design decisions made with an iOS user in mind may not make as much sense to a user of a similarly sized and powered webOS device or BlackBerry.
 
 To quickly mention a few more advantages of developing on a native platform:
-* Advanced persistence: Frameworks such as iOS’s Core Data provide rich object- relational mapping (ORM) and robust lazy-loading and caching mechanisms.
+* Advanced persistence: Frameworks such as iOS’s Core Data provide rich object-relational mapping (ORM) and robust lazy-loading and caching mechanisms.
 * Superior tooling: IDEs like Eclipse and Xcode contain powerful debuggers among other useful tools.
 * Secure storage: The iOS “keychain” provides a secure storage mechanism, which can be configured to encrypt data for a unique device/application combination and to only be available when the device has been unlocked.
 * Stable frameworks: When choosing Cocoa Touch as your platform, it is assuring to know that Cocoa has been in use in all kinds of applications dating back to the 1980s. Mature components like Core Audio and Core Animation are well maintained and thoroughly documented[^2].
@@ -47,12 +47,12 @@ A disadvantage of mobile web development, in addition to the lack of native API 
 
 [^5]: Techniques like just-in-time JavaScript compilation and hardware acceleration have started to bridge the gap, but support will vary across platforms and versions. Thomas Fuchs, author of [script.aculo.us](http://script.aculo.us/), blogs about [tuning an HTML5 application on an iPad running iOS 3](http://mir.aculo.us/2010/06/04/making-an-ipad-html5-app-making-it-really-fast/).
 
-The article also mentions that even the best JavaScript UI libraries available today leave something to be desired in terms of touch responsiveness and consistency. Similar to how cross- platform desktop apps (e.g. Java, Adobe AIR) can feel clunky compared to their native counterparts, web apps don’t yet provide the slick, snappy user experience that mobile platform users have become accustomed to.
+The article also mentions that even the best JavaScript UI libraries available today leave something to be desired in terms of touch responsiveness and consistency. Similar to how cross-platform desktop apps (e.g. Java, Adobe AIR) can feel clunky compared to their native counterparts, web apps don’t yet provide the slick, snappy user experience that mobile platform users have become accustomed to.
 
 > “The Web technology stack hasn't achieved the level of performance we can attain with native code, but it's getting close.”
 
 ## Web applications with native “wrappers”
-If you’re looking for a “write once, run anywhere” solution and aren’t concerned with the performance and user experience issues highlighted above, one option is to build an application using web technologies and wrap it with something like the aforementioned PhoneGap. PhoneGap is a free, open source framework that provides native API access and allows for submissions to mobile app stores. This is accomplished using native components that encapsulate browser rendering and JavaScript engines. When combined with a JavaScript UI library, PhoneGap can provide a cross-platform solution that may meet your needs quite nicely. The discoverability and integrated payment options that come with an app store presence can be invaluable[^6].
+If you’re looking for a “write once, run anywhere” solution and aren’t concerned with the performance and user experience issues highlighted above, one option is to build an application using web technologies and wrap it with something like the aforementioned PhoneGap. PhoneGap is a free, open-source framework that provides native API access and allows for submissions to mobile app stores. This is accomplished using native components that encapsulate browser rendering and JavaScript engines. When combined with a JavaScript UI library, PhoneGap can provide a cross-platform solution that may meet your needs quite nicely. The discoverability and integrated payment options that come with an app store presence can be invaluable[^6].
 
 [^6]: A few mobile web app stores do exist, but they aren’t well-known or frequented.
 
@@ -67,7 +67,7 @@ While this is quite cool and potentially very useful, no one knows how long thes
 
 [^7]: The documentation for some of these third-party kits supposedly isn’t great, either. I can only speak to the quality of the official iOS SDK documentation myself, but I can vouch that is excellent.
 
-This isn’t solely an issue with new features, either. Neither PhoneGap nor Titanium offer a built-in way for applications to access the keychain, the encrypted storage option that has been present in iOS for quite some time. Instead, keychain support in both platforms is available only through additional plugins/modules - more dependencies that you, as a developer or project manager, need to worry about.
+This isn’t solely an issue with new features, either. Neither PhoneGap nor Titanium offer a built-in way for applications to access the keychain, the encrypted storage option that has been present in iOS for quite some time. Instead, keychain support in both platforms is available only through additional plugins/modules—more dependencies that you, as a developer or project manager, need to worry about.
 
 ## Inverting the hybrid approach
 Instead of developing a web application and wrapping it in a thin layer of native glue, there’s another hybrid approach that warrants consideration: writing a native application that also renders HTML content in specific views.
@@ -87,7 +87,7 @@ That being said, there is still currently value in developing with the technolog
 * Powerful debugging and tuning capabilities
 * Confidence that the libraries and tools will continue to be improved, documented, and supported going forward
 
-Even Google, one of the largest proponents of web applications, open web standards and high- quality mobile web UIs, has embraced native applications both with their own Android platform and their seven official native applications currently available in the iOS App Store[^9].
+Even Google, one of the largest proponents of web applications, open web standards and high-quality mobile web UIs, has embraced native applications both with their own Android platform and their seven official native applications currently available in the iOS App Store[^9].
 
 ## Additional resources
 Craig Hockenberry, of The Iconfactory/Twitterrific fame, discusses this same topic in an A List Apart article entitled [“Apps vs. the Web”](http://www.alistapart.com/articles/apps-vs-the-web/).

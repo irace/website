@@ -30,7 +30,7 @@ Over the years, I’ve heard many variations on the following: properties are fo
 * If properties are for accessing instance variables, having them be part of a class’s public API provides unnecessary transparency into how that class is implemented, violating encapsulation.
 * We all know full well that properties *aren’t* just for accessing instance variables. Computed properties were and are commonly used in Objective-C. Swift even perpetuates this further by providing first-class language support for them[^1].
 
-While Swift eschewed Objective-C’s brackets in favor of dot-syntax for everything, <mark>it didn’t actually shake having different invocation syntaxes for properties and methods.</mark> I wish it had.
+While Swift eschewed Objective-C’s brackets in favor of dot syntax for everything, <mark>it didn’t actually shake having different invocation syntaxes for properties and methods.</mark> I wish it had.
 
 Consistency when calling a property accessor or a method would be beneficial for other reasons as well. Every zero-argument method *could* be implemented as a property, but adding an argument would then change the call site from `foo.bar` to `foo.bar(argument: baz)` instead of from `foo.bar()` to `foo.bar(argument: baz)`. Isn’t that kind of weird?
 
@@ -46,7 +46,7 @@ struct SomeType {
 let somethingDoer = SomeType.doSomething
 ```
 
-You can’t do this with properties though, meaning you can’t employ [tricks like this](https://gist.github.com/Pearapps/cbbb23fad41c4917621e) with higher-order functions, the way that you could if they were argument-less methods.
+You can’t do this with properties though, meaning you can’t employ [tricks like this](https://gist.github.com/Pearapps/cbbb23fad41c4917621e) with higher-order functions, the way that you could if they were argumentless methods.
 
 Properties provide a hugely beneficial, expressive way to instruct the compiler how to generate boilerplate accessors and mutators for you. Swift expands on this by providing a whole slew of additional ways to not only define them, but also hook into changes being made[^2]. I’m *really* glad I don’t need to implement all of this myself.
 
@@ -55,6 +55,6 @@ At the same time, <mark>I can’t help but feel like Swift is missing an opportu
 <center class="centered-tweet"><blockquote class="twitter-tweet" lang="en"><p lang="en" dir="ltr"><a href="https://twitter.com/jansichermann">@jansichermann</a> <a href="https://twitter.com/mb">@mb</a> Believe me, we got there</p>&mdash; Bryan Irace (@irace) <a href="https://twitter.com/irace/status/440943091907067904">March 4, 2014</a></blockquote></center>
 <script async src="//platform.twitter.com/widgets.js" charset="utf-8"></script>
 
-[^1]: Calling Objective-C methods like `-[NSArray count]` using dot-notation was a surefire way to be [chided](https://twitter.com/irace/status/440941047636828161), due to `count` not having been a property. Then Apple changed `count` to be a property instead of a method, ostensibly because `array.count` is nicer than `[array count]`. In the process, I’m assuming they didn’t stop computing the count in favor of storing it in an instance variable.
+[^1]: Calling Objective-C methods like `-[NSArray count]` using dot notation was a surefire way to be [chided](https://twitter.com/irace/status/440941047636828161), due to `count` not having been a property. Then Apple changed `count` to be a property instead of a method, ostensibly because `array.count` is nicer than `[array count]`. In the process, I’m assuming they didn’t stop computing the count in favor of storing it in an instance variable.
 
 [^2]: As an aside, [I *do* worry](https://twitter.com/irace/status/672529401637138432) that properties are overused as a result of how nice it is to define them, syntactically. It’s incredibly tempting to have a `user` property whose `didSet` block updates a persistent store and notifies a delegate, when a method named something like `persistUserAndUpdateDelegate:` is *far* more informative to someone reading the call site. I like these [two](http://www.sicpers.info/2014/01/set-the-settings-set/) [posts](http://www.yegor256.com/2014/09/16/getters-and-setters-are-evil.html) on the subject matter.

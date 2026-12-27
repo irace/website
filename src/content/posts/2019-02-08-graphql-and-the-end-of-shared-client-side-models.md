@@ -36,8 +36,8 @@ A standard RESTful API might serialize a server-side user model as such:
 
 Instances of this same user model type can be vended by multiple routes, e.g.:
 
-1. `/me` – A route that returns the currently authenticated user
-2. `/friends` - A route that returns the current user’s friends
+1. `/me`—A route that returns the currently authenticated user
+2. `/friends`—A route that returns the current user’s friends
 
 RESTful APIs aren’t inherently type-safe, so a frontend developer will generally learn that these routes both return objects of the same `User` type by looking at the API documentation (and hoping that it’s accurate[^1]), or by eyeballing the HTTP traffic itself.
 
@@ -86,7 +86,7 @@ At this point, your frontend will need to:
 
 `User` vs. `SimpleUser` is admittedly a coarse and superficial distinction. If we add a _third_ flavor to the mix, what would we reasonably name it?
 
-Instead of `SimpleUser`, we could instead call this new type `FriendListUser`, named after the feature that it powers. Having separate user models for each use case is a more scalable approach – we could end up with quite a few different versions, whose names all accurately convey intention better than “simple” does:
+Instead of `SimpleUser`, we could instead call this new type `FriendListUser`, named after the feature that it powers. Having separate user models for each use case is a more scalable approach—we could end up with quite a few different versions, whose names all accurately convey intention better than “simple” does:
 
 - `FriendListUser`
 - `EditAccountUser`
@@ -99,15 +99,15 @@ Reducing this overhead by more tightly coupling our client-side type definitions
 
 ## GraphQL
 
-There’s a lot to like about GraphQL – if you’re looking for a comprehensive overview, I’d recommend checking out [the official documentation](https://graphql.org/learn/).
+There’s a lot to like about GraphQL—if you’re looking for a comprehensive overview, I’d recommend checking out [the official documentation](https://graphql.org/learn/).
 
-One advantage over traditional RESTful interfaces is that GraphQL servers vend strongly-typed schemas. These schemas can be programmatically introspected, making your APIs self-documenting by default[^4]. But this is an essay about client-side models, not avoiding stale documentation.
+One advantage over traditional RESTful interfaces is that GraphQL servers vend strongly typed schemas. These schemas can be programmatically introspected, making your APIs self-documenting by default[^4]. But this is an essay about client-side models, not avoiding stale documentation.
 
 With higher model specificity comes higher clarity and efficiency, the primary downside being the additional work involved to maintain a larger number of models. Let’s dig deeper into how code generation can mitigate this downside.
 
 By introspecting both:
 
-1. Our backend API’s strongly-typed schema
+1. Our backend API’s strongly typed schema
 2. Our frontend app’s data needs
 
 We can easily generate bespoke client-side models for each individual use case.
@@ -149,7 +149,7 @@ friends {
 
 Code generation tools can introspect these client-side queries, plus the API schema definition, in order to:
 
-1. Ensure that only valid properties are being queried for (even directly within your IDE, validating your API calls at compile-time)
+1. Ensure that only valid properties are being queried for (even directly within your IDE, validating your API calls at compile time)
 2. Generate client-side models specific to each distinct query
 
 In this case, the generated models would look as follows:
@@ -246,15 +246,15 @@ else {
 
 In this case, we’re querying for the same user via two different mechanisms: SQL against our local database and a URL-encoded query string against our remote server.
 
-Apollo and similar libraries allow us to more declaratively specify the data that we need in one unified way. This level of abstraction lets us delegate the heavy-lifting – checking whether our request can be fulfilled purely from cache, and augmenting with additional remote data if not.
+Apollo and similar libraries allow us to more declaratively specify the data that we need in one unified way. This level of abstraction lets us delegate the heavy lifting—checking whether our request can be fulfilled purely from cache, and augmenting with additional remote data if not.
 
-To continue our example: if you first made a `friends` query, your cached users would only contain `firstName`, `lastName`, and `avatar.thumbnail` properties. A subsequent `me` query for one of those same users would hit the server in order to “fill in” the additional properties – `location` and `avatar.large`. From this point forward, subsequent `friends` or `me` queries could avoid the network roundtrip altogether[^5].
+To continue our example: if you first made a `friends` query, your cached users would only contain `firstName`, `lastName`, and `avatar.thumbnail` properties. A subsequent `me` query for one of those same users would hit the server in order to “fill in” the additional properties—`location` and `avatar.large`. From this point forward, subsequent `friends` or `me` queries could avoid the network roundtrip altogether[^5].
 
 As long as two user models have the same unique identifier, it doesn’t matter which subset of their properties were fetched in which order. Apollo will take care of normalizing them for us.
 
 Sound magical? It certainly can be, for better or for worse. Like all high levels of abstraction, it’s amazing when it’s working and infuriating [when it isn’t](https://github.com/apollographql/react-apollo/issues/2678).
 
-But such is the promise of GraphQL; <mark>the sky is the limit for tooling when a typed schema definition is the foundation being built upon</mark>. Tooling of this nature can make a premise that would’ve otherwise seemed prohibitively unwieldy – having a distinct client-side model type for every slight use case variation – not only achievable, but ideal.
+But such is the promise of GraphQL; <mark>the sky is the limit for tooling when a typed schema definition is the foundation being built upon</mark>. Tooling of this nature can make a premise that would’ve otherwise seemed prohibitively unwieldy—having a distinct client-side model type for every slight use case variation—not only achievable, but ideal.
 
 [^1]: More likely if it’s generated using something like [Swagger](https://swagger.io), less likely if your API engineer is manually doing their best to keep it up to date.
 [^2]: Just imagine how many properties a Facebook user is comprised of, for example.

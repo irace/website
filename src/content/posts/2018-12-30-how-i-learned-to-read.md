@@ -14,7 +14,7 @@ Yours truly, [in January 2013](https://bryan.tumblr.com/post/41294703284/code#no
 
 > Last year I only read two books. I’m disappointed by that, and my goal this year is to read somewhere closer to ten, alternating between fiction and non-fiction. To hold myself accountable, I will try to write a little about each, starting with this one.
 
-I only ended up reading [five books](https://bryan.tumblr.com/tagged/2013books) in 2013, but read [seven in 2017](https://www.goodreads.com/user/year_in_books/2017/52033672) and [seventeen in 2018](https://www.goodreads.com/user/year_in_books/2018/52033672)[^1]. At risk of jinxing it, I think it’s safe to say that – many years later – I’ve finally adopted a real reading habit for the first time as an adult.
+I only ended up reading [five books](https://bryan.tumblr.com/tagged/2013books) in 2013, but read [seven in 2017](https://www.goodreads.com/user/year_in_books/2017/52033672) and [seventeen in 2018](https://www.goodreads.com/user/year_in_books/2018/52033672)[^1]. At risk of jinxing it, I think it’s safe to say that—many years later—I’ve finally adopted a real reading habit for the first time as an adult.
 
 Habits are obviously quite personal, and there’s no shortage of advice out there on how to make one out of reading in particular[^2]. Here are the few keys to my own personal success on this front that I hope may prove helpful to you as well.
 
@@ -57,7 +57,7 @@ Modern Kindles also have the benefit of being quite light and small. I expected 
 
 Despite having really grown to like my Kindle, it’s only with me a fraction of the time compared to my iPhone. Like with [cameras](https://www.amazon.com/Best-Camera-One-Thats-You/dp/0321684788), <mark>the best book is the one that’s with you</mark>. Kindle sync means that your book is always with you as long as your phone is, even if your primary reading device is not. And as mentioned, I’m definitely not above reading books on my phone.
 
-There are plenty of times where I most certainly do _not_ want to carry anything more than my phone – specifically in the summer – but this doesn’t mean that there can’t still be any number of planned or unplanned reading opportunities along the way.
+There are plenty of times where I most certainly do _not_ want to carry anything more than my phone—specifically in the summer—but this doesn’t mean that there can’t still be any number of planned or unplanned reading opportunities along the way.
 
 ## Drowning out the noise
 

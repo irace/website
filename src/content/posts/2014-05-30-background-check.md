@@ -34,11 +34,11 @@ And then iOS 7 arrived.
 
 With iOS 7, Apple has [changed app multitasking](http://www.objc.io/issue-5/multitasking.html) to behave very similarly to how Arment requested three years prior. Applications are now able to specify “background fetch” code that iOS will periodically run, regardless of if the app is currently in use. The interval at which an app will be “woken up” to run in the background depends on how frequently (and when) the user tends to use that particular application, and ostensibly factors such as the device’s current battery level. This system provides most of the benefits of full-blown multitasking while still remaining conservative with regards to battery drain.
 
-Additionally, developers now have the ability to send silent push notifications that can wake up an app and allow it to fetch data or do some other work in the background. Imagine that you use an app to listen to podcasts. When a show that you subscribe to is updated, a server could send a silent push notification to that app on your phone, which could then download the new episode in the background. This is even more battery friendly than using the aforementioned background fetch APIs, as network requests are only made when there’s actually new data available to be retrieved.
+Additionally, developers now have the ability to send silent push notifications that can wake up an app and allow it to fetch data or do some other work in the background. Imagine that you use an app to listen to podcasts. When a show that you subscribe to is updated, a server could send a silent push notification to that app on your phone, which could then download the new episode in the background. This is even more battery-friendly than using the aforementioned background fetch APIs, as network requests are only made when there’s actually new data available to be retrieved.
 
 Back to your friend.
 
-iOS 7 also comes with a fancy new app switcher that allows you to kill an app with a nice, even fun, [upward swipe gesture](http://www.imore.com/how-kill-force-quit-apps-ios-7). And now that applications actually *do* run in the background, it makes sense that Apple would make force quitting an app a little more user friendly. As such, feel free to let your friend believe that what is now *actually* true on iOS 7 was true beforehand as well, even though you know that it wasn’t.
+iOS 7 also comes with a fancy new app switcher that allows you to kill an app with a nice, even fun, [upward swipe gesture](http://www.imore.com/how-kill-force-quit-apps-ios-7). And now that applications actually *do* run in the background, it makes sense that Apple would make force quitting an app a little more user-friendly. As such, feel free to let your friend believe that what is now *actually* true on iOS 7 was true beforehand as well, even though you know that it wasn’t.
 
 With one big caveat.
 
@@ -46,7 +46,7 @@ All of the new multitasking support—normally working its wonders to keep apps 
 
 Removing an app from that switcher not only terminates any background operations that are *currently* occurring, but also prevents any that the OS may have permitted in the future. <mark>This means that the app won’t be woken up again to perform background fetches, and won’t receive anymore silent push notifications from the server</mark>. In order for these new forms of backgrounding to resume, you’ll have to explicitly launch the application again from your home screen.
 
-In summary, iOS 7 makes true what many thought was already the case to begin with: that force quitting apps can help to save scarce resources such as battery. iOS 7 provides new opportunities for developers to provide great user experiences, but as much as Apple would love the inner-workings of iOS to remain “magical,” a cursory understanding of how multitasking affects battery life can truly go a long way.
+In summary, iOS 7 makes true what many thought was already the case to begin with: that force quitting apps can help to save scarce resources such as battery. iOS 7 provides new opportunities for developers to provide great user experiences, but as much as Apple would love the inner workings of iOS to remain “magical,” a cursory understanding of how multitasking affects battery life can truly go a long way.
 
 The next time you see a friend obsessively clearing out their app switcher, make sure they know that while they may be prolonging their battery life, they might not have anything new to read the next time they get on the subway.
 

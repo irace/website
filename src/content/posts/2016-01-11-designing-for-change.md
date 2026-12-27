@@ -19,7 +19,7 @@ Over the past two months, I’ve been working on a brand new company. At this ju
 
 I do think there’s some truth to this, but of course it isn’t so black and white. You absolutely shouldn’t concern yourself with *certain* kinds of technical debt while racing towards your initial launch, with so many questions still swirling around value proposition and product/market fit. Maybe you have a class whose implementation consists solely of one giant method. It works, seemingly, but its logic is hard to understand and even harder to modify. Test coverage isn’t great and you’re sure there’re edge cases that don’t work as expected, that’d be apparent if you just spent some time breaking it down into a number of smaller methods.
 
-This is the kind of technical debt that I have no problem introducing into my codebase at this early stage. <mark>Technical debt might be worth introducing early only if it’s going to make you faster in the short-term.</mark> But specific types of debt do exactly the opposite.
+This is the kind of technical debt that I have no problem introducing into my codebase at this early stage. <mark>Technical debt might be worth introducing early only if it’s going to make you faster in the short term.</mark> But specific types of debt do exactly the opposite.
 
 One common form of technical debt is building components that are more tightly coupled together than they should be. Perhaps your view controllers each know about the *next* view controller that is to be displayed[^1]. Maybe various parts of the codebase are all intimately aware that Core Data is being used for your persistence layer. This makes it prohibitively difficult to make rapid changes, specifically at the time when codebases tend to undergo the most: during their infancy.
 

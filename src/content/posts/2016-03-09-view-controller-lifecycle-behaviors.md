@@ -5,7 +5,7 @@ permalink: lifecycle-behaviors
 date: 2016-03-09
 ---
 
-My pal [Soroush](https://twitter.com/khanlou) recently [floated the idea](http://khanlou.com/2016/02/many-controllers/) of implementing reusable behaviors that pertain to a view controller’s lifecycle – such as analytics logging – using additional view controllers. There’s a lot to like about this idea; since it’s easy to compose view controllers, you don’t need to worry about adding custom storage to each of your view controller subclasses or manually overriding and hooking into each their lifecycle methods.
+My pal [Soroush](https://twitter.com/khanlou) recently [floated the idea](http://khanlou.com/2016/02/many-controllers/) of implementing reusable behaviors that pertain to a view controller’s lifecycle—such as analytics logging—using additional view controllers. There’s a lot to like about this idea; since it’s easy to compose view controllers, you don’t need to worry about adding custom storage to each of your view controller subclasses or manually overriding and hooking into each their lifecycle methods.
 
 His post ended up being a bit of a divisive one. While view controller containment seems universally liked, using a view controller to model logic that *doesn’t* have its own associated view can _feel_ wrong. While I empathize with this sentiment, I find the concept of “lifecycle behaviors” so enticing that I’m willing to forgive their implementation perhaps feeling a bit unorthodox.
 

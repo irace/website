@@ -26,7 +26,7 @@ gallery:
 
 I joined [Tumblr](https://tumblr.com) when it was around 60 employees and I led development of the company’s [first in-house iOS application](https://www.theverge.com/2012/6/21/3105196/tumblr-3-0-for-iphone-available-new-interface-features), presiding over the app during the years when overall Tumblr usage shifted dramatically from web-based to native mobile.
 
-I subsequently hired the rest of the iOS development team, served as the mobile team’s Staff Engineer, and eventually moved into management. I worked to re-organize the engineering department into separate product and “core” platform teams – the latter of which I managed – and developed/taught a mobile development curriculum. I reported to [the company’s COO](https://www.linkedin.com/in/jeff-d-onofrio-0415774/) (later CEO) at the time of my departure.
+I subsequently hired the rest of the iOS development team, served as the mobile team’s Staff Engineer, and eventually moved into management. I worked to reorganize the engineering department into separate product and “core” platform teams—the latter of which I managed—and developed/taught a mobile development curriculum. I reported to [the company’s COO](https://www.linkedin.com/in/jeff-d-onofrio-0415774/) (later CEO) at the time of my departure.
 
 ## Senior Engineering Manager
 

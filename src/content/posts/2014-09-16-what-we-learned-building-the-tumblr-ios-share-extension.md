@@ -7,7 +7,7 @@ date: 2014-09-16
 
 <center><img src="/images/wwdc.png" alt="A banner at WWDC showing Tumblr’s share extension. Guess we had to build one…"></center>
 
-iOS app extensions &ndash; launching this Wednesday, [as part of iOS 8](https://developer.apple.com/ios8/#capabilities) &ndash; provide an exciting opportunity for developers of all types of apps to integrate with their customers&rsquo; devices like never before. Here at [Tumblr](https://itunes.apple.com/us/app/tumblr/id305343404?mt=8), we&rsquo;re thrilled to pull the curtain off of our share extension, which we&rsquo;ve been working hard on for quite a while now.
+iOS app extensions—launching this Wednesday, [as part of iOS 8](https://developer.apple.com/ios8/#capabilities)—provide an exciting opportunity for developers of all types of apps to integrate with their customers&rsquo; devices like never before. Here at [Tumblr](https://itunes.apple.com/us/app/tumblr/id305343404?mt=8), we&rsquo;re thrilled to pull the curtain off of our share extension, which we&rsquo;ve been working hard on for quite a while now.
 
 The process of building the Tumblr share extension has been fun, but also really frustrating at times. We&rsquo;ve hit quite a few problems that we ended up needing to work around, and in the interest of helping you do the same, would like to detail all of the issues that we encountered.
 
@@ -61,9 +61,9 @@ This isn&rsquo;t to say that `NSFileCoordinator` isn&rsquo;t currently a viable 
 
 [Radar #17916449: Share extension status bars don&rsquo;t respect `preferredStatusBarStyle`](http://openradar.appspot.com/radar?id=6397505050771456) ([sample project](https://github.com/tumblr/ios-extension-issues/tree/master/samples/StatusBarStyleIgnored))
 
-The Tumblr share extension &ndash; like its container application &ndash; has a dark blue background color. White looks great on dark blue. Black, not so much.
+The Tumblr share extension—like its container application—has a dark blue background color. White looks great on dark blue. Black, not so much.
 
-We tried _everything_, but couldn&rsquo;t find a way for our share extension (which uses a custom view controller subclass, as opposed to [`SLComposeServiceViewController`](https://developer.apple.com/library/prerelease/ios/documentation/Social/Reference/SLComposeServiceViewController_Class/)) to specify its status bar style. Instead, we always get the status bar style of the host application. Since we&rsquo;re expecting Photos.app and Safari &ndash; both which have black status bars &ndash; to be two of the apps that Tumblr users share from the most, this is really disappointing.
+We tried _everything_, but couldn&rsquo;t find a way for our share extension (which uses a custom view controller subclass, as opposed to [`SLComposeServiceViewController`](https://developer.apple.com/library/prerelease/ios/documentation/Social/Reference/SLComposeServiceViewController_Class/)) to specify its status bar style. Instead, we always get the status bar style of the host application. Since we&rsquo;re expecting Photos.app and Safari—both which have black status bars—to be two of the apps that Tumblr users share from the most, this is really disappointing.
 
 ### Workaround
 
@@ -101,7 +101,7 @@ Here&rsquo;s how we think this should work, using the Tumblr app as an example:
 
 What _actually_ happens is that only share extensions that explicitly support images _and_ URLs _and_ text will show up.
 
-This is a problem, because the simplest way to specify what your extension supports &ndash; and by far the best documented &ndash; is by adding `NSExtensionActivationRule` keys like:
+This is a problem, because the simplest way to specify what your extension supports—and by far the best documented—is by adding `NSExtensionActivationRule` keys like:
 
     `NSExtensionActivationSupportsText` : `YES`
 
