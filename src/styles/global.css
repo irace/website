@@ -333,6 +333,9 @@ pre code {
 .latest .meta {
   margin: 8px 0 14px;
 }
+.excerpt p + p {
+  margin-top: 1em;
+}
 .latest .continue {
   display: inline-block;
   margin-top: 12px;

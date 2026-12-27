@@ -66,6 +66,17 @@ for (const [file, $] of pages) {
   });
 }
 const feed = JSON.parse(read("feed.json"));
+const latest = pages.get(target(new URL(feed.items[0].url).pathname));
+const home = pages.get("/index.html");
+const paragraphs = ($, selector) =>
+  $(selector)
+    .toArray()
+    .map((el) => $(el).text().trim())
+    .filter(Boolean);
+const opening = paragraphs(latest, "article.prose > p:not(.meta)").slice(0, 3);
+const excerpt = paragraphs(home, ".latest .excerpt > p");
+if (JSON.stringify(opening) !== JSON.stringify(excerpt))
+  errors.add("Latest writing must use the original opening paragraphs");
 const xml = load(read("feed.xml"), { xml: true });
 for (const post of posts) {
   const item = feed.items.find((p) => p.id === post.id);

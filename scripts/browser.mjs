@@ -74,6 +74,12 @@ try {
       if (samples.includes(path)) {
         if (path === "/resume/") {
           assert.equal(await page.locator("nav,footer").count(), 0);
+          const tops = await page
+            .locator(".contact > *")
+            .evaluateAll((nodes) =>
+              nodes.map((node) => node.getBoundingClientRect().top),
+            );
+          assert.equal(new Set(tops).size, 1, "Résumé contact row wrapped");
           assert.equal(
             await page
               .locator("h2")

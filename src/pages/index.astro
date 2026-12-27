@@ -3,7 +3,7 @@ import Layout from "../layouts/Layout.astro";
 import Entries from "../components/Entries";
 import Skyline from "../components/Skyline";
 import Mark from "../components/Mark.astro";
-import { posts, formatDate } from "../posts";
+import { posts, formatDate, openingParagraphs } from "../posts";
 
 const all = await posts();
 const latest = all[0];
@@ -17,10 +17,8 @@ const selected = ["reblogging", "phish", "generalism", "reading"].map((slug) =>
     <div>
       <h1>Bryan Irace</h1>
       <p>
-        I’m a software developer from New York. I work at{" "}
-        <a href="https://stripe.com">Stripe</a> and previously helped build{" "}
-        <a href="/prefer">Prefer</a> and{" "}
-        <a href="/tumblr-ios-extension">Tumblr for iOS</a>.
+        I’m Bryan–a software developer from NY, currently working at{" "}
+        <a href="https://stripe.com">Stripe</a>.
       </p>
     </div>
     <Skyline />
@@ -45,7 +43,7 @@ const selected = ["reblogging", "phish", "generalism", "reading"].map((slug) =>
         </time>{" "}
         · {latest.minutes} min read
       </p>
-      <p>{latest.excerpt ?? latest.summary}</p>
+      <div class="excerpt" set:html={openingParagraphs(latest)} />
       <a class="continue" href={latest.url}>
         Continue reading →
       </a>

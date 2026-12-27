@@ -59,3 +59,19 @@ export const formatDate = (date: Date) =>
     year: "numeric",
     timeZone: "UTC",
   });
+
+export function openingParagraphs(post: { html: string; url: string }) {
+  const $ = load(post.html, null, false);
+  const paragraphs = $.root()
+    .children("p")
+    .filter((_, p) => !!$(p).text().trim())
+    .slice(0, 3);
+  // Fragment targets such as footnotes live on the full article.
+  paragraphs.find('a[href^="#"]').each((_, a) => {
+    $(a).attr("href", post.url + $(a).attr("href"));
+  });
+  return paragraphs
+    .toArray()
+    .map((p) => $.html(p))
+    .join("");
+}
