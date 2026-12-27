@@ -7,6 +7,16 @@ Astro generates static HTML from Markdown and server-rendered React components. 
 - `pnpm check` type-checks the project, builds dist and checks the Jekyll URL inventory, file hashes, internal references and feed identities.
 - `pnpm preview --port 4333` serves the built site. After `pnpm exec playwright install chromium`, run `BASE_URL=http://127.0.0.1:4333 pnpm browser` to check HTTP responses and mobile and desktop layouts. Screenshots for visual comparison go into screenshots/. Set CHROMIUM_PATH to use an existing Chromium executable.
 
+## Editing the résumé
+
+Edit the Markdown files in [src/content/resume](src/content/resume). [introduction.md](src/content/resume/introduction.md) contains the contact details and opening paragraph. Each employer or school has its own file.
+
+- Use a `##` heading for each role or degree. Leave a blank line, put the dates in their own paragraph, then write prose or bullets. See [stripe.md](src/content/resume/stripe.md).
+- The YAML at the top controls the name, logo and order within each group. Use `type: experience` or `type: education`. Keep existing `anchor` values stable for bookmarked links.
+- Optional web-only samples live in the same YAML. Stripe has a testimonial, Prefer has a linked image and Tumblr has a gallery. Captions and quotes accept inline Markdown.
+
+Preview changes with `pnpm dev` at `/resume/`. The layout lives in [resume.astro](src/pages/resume.astro) and screen and print styles live in [resume.css](src/styles/resume.css).
+
 ## Publishing
 
 The workflow checks pull requests. Before merging the migration, switch the Pages source from branch publishing to GitHub Actions and verify the custom domain. The source tree is no longer a Jekyll site. Run “Check and publish site” manually from master with publishing enabled when ready. Keep the previous deployment available until live routes and feeds have been checked.

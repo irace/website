@@ -10,6 +10,7 @@ const {
   path = Astro.url.pathname,
 } = Astro.props;
 const label = title ? title + " · Bryan Irace" : "Bryan Irace";
+const year = new Date().getUTCFullYear();
 const canonical = new URL(path, Astro.site);
 ---
 
@@ -17,7 +18,13 @@ const canonical = new URL(path, Astro.site);
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <link rel="preload" as="font" href={serif} type="font/woff2" crossorigin="anonymous" />
+    <link
+      rel="preload"
+      as="font"
+      href={serif}
+      type="font/woff2"
+      crossorigin="anonymous"
+    />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{label}</title>
     <meta name="description" content={description.slice(0, 200)} />
@@ -85,13 +92,11 @@ const canonical = new URL(path, Astro.site);
       <slot />
     </main>
     <footer>
-      <a href="mailto:bryan@irace.me">Email</a>
-      <a href="https://github.com/irace">GitHub</a>
-      <a href="https://mastodon.social/@irace">Mastodon</a>
-      <a href="/feed.xml">RSS</a>
+      © <time datetime={String(year)}>{year}</time>.{" "}
       <a href="https://creativecommons.org/licenses/by-sa/4.0/">
-        © Bryan Irace
+        Some rights reserved
       </a>
+      .
     </footer>
   </body>
 </html>

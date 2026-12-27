@@ -32,7 +32,6 @@ body {
 }
 header,
 nav,
-footer,
 .home,
 h2,
 .entries a,
@@ -69,7 +68,6 @@ a {
 }
 header a,
 .entries a,
-footer a,
 h2 a {
   text-decoration: none;
   color: inherit;
@@ -164,14 +162,11 @@ time {
   white-space: nowrap;
 }
 footer {
-  border-top: 1px solid var(--rule);
-  gap: 20px;
   margin: 80px 0 42px;
-  padding-top: 22px;
-  flex-wrap: wrap;
+  text-align: center;
 }
-footer a:last-child {
-  margin-left: auto;
+footer time {
+  font: inherit;
 }
 .prose {
   max-width: 670px;
@@ -292,12 +287,8 @@ pre code {
     align-items: baseline;
   }
   footer {
-    gap: 14px;
     font-size: 13px;
     margin-top: 55px;
-  }
-  footer a:last-child {
-    margin-left: 0;
   }
 }
 
