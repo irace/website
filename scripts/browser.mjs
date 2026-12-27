@@ -139,30 +139,17 @@ try {
       await page.emulateMedia({ colorScheme: width < 600 ? "dark" : "light" });
       await page.goto(base + "/vibe");
       await page.evaluate(() => document.fonts.ready);
-      const sections = page.locator(
-        ".prose > :is(.footnotes,.related-coverage)",
-      );
-      if ((await sections.count()) === 2) {
-        const metrics = await sections.evaluateAll((nodes) =>
-          nodes.map((section) => {
-            const heading = section.querySelector("h2");
-            return [
-              getComputedStyle(heading).fontSize,
-              heading.getBoundingClientRect().top -
-                section.getBoundingClientRect().top,
-            ];
-          }),
+      const notes = page.locator(".prose > .footnotes");
+      if (await notes.count()) {
+        const gap = await notes.evaluate(
+          (section) =>
+            section.querySelector("ol").getBoundingClientRect().top -
+            section.previousElementSibling.getBoundingClientRect().bottom,
         );
-        assert.deepEqual(
-          metrics[0],
-          metrics[1],
-          "Mismatched article section headings",
+        assert.ok(gap > 0 && gap <= 24, "Unexpected space above footnotes");
+        await notes.evaluate((node) =>
+          window.scrollBy(0, node.getBoundingClientRect().top - 80),
         );
-        await sections
-          .first()
-          .evaluate((node) =>
-            window.scrollBy(0, node.getBoundingClientRect().top - 80),
-          );
         await page.screenshot({
           path: "screenshots/vibe-end-" + width + ".png",
         });

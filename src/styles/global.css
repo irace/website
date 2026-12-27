@@ -239,15 +239,28 @@ code {
 pre code {
   font-size: inherit;
 }
-/* Keep supporting material on the same scale, independent of body headings. */
 .prose > :is(.footnotes, .related-coverage) {
-  margin: clamp(32px, 5vw, 44px) 0 0;
-  border-top: 1px solid var(--rule);
-  padding-top: 22px;
   font-size: clamp(16px, 1.6vw, 17px);
   line-height: 1.55;
 }
-.prose > :is(.footnotes, .related-coverage) > h2 {
+.prose > .footnotes {
+  margin: 20px 0 0;
+}
+.footnotes > .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.prose > .related-coverage {
+  margin: clamp(32px, 5vw, 44px) 0 0;
+  border-top: 1px solid var(--rule);
+  padding-top: 22px;
+}
+.prose > .related-coverage > h2 {
   font-size: clamp(21px, 2.2vw, 23px);
   line-height: 1.25;
   margin: 0 0 16px;
