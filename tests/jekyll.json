@@ -979,5 +979,17 @@
       "path": "/native",
       "date": "2011-05-17"
     }
-  ]
+  ],
+  "atom": {
+    "/vibe": "http://irace.me/vibe",
+    "/mea-cupla": "http://irace.me/mea-culpa",
+    "/watered-down": "http://irace.me/watered-down",
+    "/reblogging": "http://irace.me/reblogging",
+    "/primer": "http://irace.me/the-read-write-web-in-2021",
+    "/phish": "http://irace.me/phish-and-digital-content-strategy",
+    "/generalism": "http://irace.me/on-generalism-vs-specialism",
+    "/documents-vs-apps": "http://irace.me/documents-vs-apps",
+    "/graphql": "http://irace.me/graphql-and-the-end-of-shared-client-side-models",
+    "/reading": "http://irace.me/how-i-learned-to-read"
+  }
 }

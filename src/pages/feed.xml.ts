@@ -6,7 +6,7 @@ function escape(value: string) {
     .replaceAll(">", "&gt;");
 }
 export async function GET() {
-  const entries = await items();
+  const entries = await items("atom");
   return new Response(
     `<?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">

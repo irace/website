@@ -2,7 +2,7 @@ import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { load } from "cheerio";
 const read = (f) => readFileSync("dist/" + f);
-const { files, posts } = JSON.parse(readFileSync("tests/jekyll.json"));
+const { files, posts, atom } = JSON.parse(readFileSync("tests/jekyll.json"));
 const errors = new Set();
 const pages = new Map();
 const origin = "https://irace.me";
@@ -82,14 +82,19 @@ for (const post of posts) {
   )
     errors.add("Archive mismatch " + post.path);
 }
-const ids = xml("entry > id")
-  .toArray()
-  .map((e) => xml(e).text());
-if (
-  JSON.stringify(ids) !==
-  JSON.stringify(feed.items.slice(0, 10).map((p) => p.id))
-)
-  errors.add("Atom IDs differ");
+const entries = xml("entry").toArray();
+const paths = new Set(
+  feed.items.slice(0, 10).map((p) => new URL(p.url).pathname),
+);
+if (entries.length !== paths.size) errors.add("Atom entry count differs");
+for (const e of entries) {
+  const path = new URL(xml(e).find("link").attr("href")).pathname;
+  if (
+    !paths.delete(path) ||
+    (atom[path] && xml(e).find("id").text() !== atom[path])
+  )
+    errors.add("Atom entry mismatch " + path);
+}
 if (
   !existsSync("dist/.nojekyll") ||
   String(read("CNAME")).trim() !== "irace.me"
