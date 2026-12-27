@@ -1,4 +1,5 @@
 ---
+import Press from "./Press.astro";
 import { formatDate, type posts } from "../posts";
 interface Props {
   post: Awaited<ReturnType<typeof posts>>[number];
@@ -13,4 +14,5 @@ const { post } = Astro.props;
     {post.minutes} min read
   </p>
   <Fragment set:html={post.html} />
+  <Press permalink={post.permalink} />
 </article>

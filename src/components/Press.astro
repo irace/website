@@ -1,23 +1,33 @@
 ---
 import press from "../press.json";
 import { formatDate } from "../posts";
-const coverage = press.toSorted((a, b) => b.date.localeCompare(a.date));
+interface Props {
+  permalink?: string;
+}
+const { permalink } = Astro.props;
+const coverage = press
+  .filter((item) => permalink === undefined || item.post === permalink)
+  .toSorted((a, b) => b.date.localeCompare(a.date));
 ---
 
-<section id="press">
-  <h2 id="selected-press">Press</h2>
-  <ul>
-    {coverage.map(({ publication, title, date, url }) => (
-      <li>
-        <div>
-          {publication} ·{" "}
-          <time datetime={date}>{formatDate(new Date(date))}</time>
-        </div>
-        <a href={url}>{title}</a>
-      </li>
-    ))}
-  </ul>
-</section>
+{coverage.length > 0 && (
+  <section id={permalink ? "related-coverage" : "press"}>
+    <h2 id={permalink ? undefined : "selected-press"}>
+      {permalink ? "Related coverage" : "Press"}
+    </h2>
+    <ul>
+      {coverage.map(({ publication, title, date, url }) => (
+        <li>
+          <div>
+            {publication} ·{" "}
+            <time datetime={date}>{formatDate(new Date(date))}</time>
+          </div>
+          <a href={url}>{title}</a>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}
 <style>
   ul {
     list-style: none;
