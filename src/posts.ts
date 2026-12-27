@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 const dimensions = new Map<string, ReturnType<typeof imageSize>>();
 import { getCollection } from "astro:content";
 import { load } from "cheerio";
-export async function posts() {
+export async function posts({ includeHidden = false } = {}) {
   const entries = await getCollection("posts");
   const seen = new Set<string>();
   return entries
@@ -50,6 +50,7 @@ export async function posts() {
         minutes: Math.ceil($.text().split(/\s+/).length / 220),
       };
     })
+    .filter((post) => includeHidden || !post.hidden)
     .sort((a, b) => +b.date - +a.date || b.id.localeCompare(a.id));
 }
 export const formatDate = (date: Date) =>

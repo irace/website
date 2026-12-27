@@ -13,10 +13,12 @@ export async function GET() {
 <title>${author.name}</title><id>http://irace.me/feed.xml</id>
 <link href="${site}/feed.xml" rel="self"/><link href="${site}/"/>
 <author><name>${author.name}</name></author>
-<updated>${entries
-      .map((p) => p.date_modified)
-      .sort()
-      .at(-1)}</updated>
+<updated>${
+      entries
+        .map((p) => p.date_modified)
+        .sort()
+        .at(-1) ?? new Date().toISOString()
+    }</updated>
 ${entries
   .slice(0, 10)
   .map(

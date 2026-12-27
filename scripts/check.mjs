@@ -1,3 +1,4 @@
+import { sources } from "./post-sources.mjs";
 import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { load } from "cheerio";
@@ -66,19 +67,50 @@ for (const [file, $] of pages) {
   });
 }
 const feed = JSON.parse(read("feed.json"));
-const latest = pages.get(target(new URL(feed.items[0].url).pathname));
+const latest = feed.items.length
+  ? pages.get(target(new URL(feed.items[0].url).pathname))
+  : undefined;
 const home = pages.get("/index.html");
 const paragraphs = ($, selector) =>
   $(selector)
     .toArray()
     .map((el) => $(el).text().trim())
     .filter(Boolean);
-const opening = paragraphs(latest, "article.prose > p:not(.meta)").slice(0, 3);
+const opening = latest
+  ? paragraphs(latest, "article.prose > p:not(.meta)").slice(0, 3)
+  : [];
 const excerpt = paragraphs(home, ".latest .excerpt > p");
 if (JSON.stringify(opening) !== JSON.stringify(excerpt))
   errors.add("Latest writing must use the original opening paragraphs");
 const xml = load(read("feed.xml"), { xml: true });
+const hiddenPaths = new Set(sources.filter((p) => p.hidden).map((p) => p.path));
+const archive = pages.get("/writing/index.html");
+for (const { path, hidden } of sources) {
+  const article = pages.get(path + ".html");
+  if (
+    !article ||
+    !!article('meta[name="robots"][content="noindex"]').length !== hidden
+  )
+    errors.add("Visibility mismatch " + path);
+  if (
+    feed.items.filter((p) => p.url === origin + path).length !== Number(!hidden)
+  )
+    errors.add("JSON feed visibility mismatch " + path);
+  if (archive('a[href="' + path + '"]').length !== Number(!hidden))
+    errors.add("Archive mismatch " + path);
+}
+for (const [file, $] of pages) {
+  if (!/^\/(page\d+\/)?index\.html$/.test(file)) continue;
+  $(
+    "main > article > h2:first-child > a, .selections a, .latest h3 a, .continue, .old-note",
+  ).each((_, el) => {
+    const path = new URL(el.attribs.href, origin).pathname;
+    if (hiddenPaths.has(path))
+      errors.add("Hidden post listed in " + file + ": " + path);
+  });
+}
 for (const post of posts) {
+  if (hiddenPaths.has(post.path)) continue;
   const item = feed.items.find((p) => p.id === post.id);
   if (
     !item ||
@@ -87,15 +119,19 @@ for (const post of posts) {
     item.title !== post.title
   )
     errors.add("Feed mismatch " + post.path);
-  if (
-    pages.get("/writing/index.html")?.('a[href="' + post.path + '"]').length !==
-    1
-  )
-    errors.add("Archive mismatch " + post.path);
 }
 const entries = xml("entry").toArray();
+const filenames = new Map(sources.map((p) => [origin + p.path, p.file]));
 const paths = new Set(
-  feed.items.slice(0, 10).map((p) => new URL(p.url).pathname),
+  // Atom orders same-day posts by ascending filename, unlike JSON Feed.
+  [...feed.items]
+    .sort(
+      (a, b) =>
+        b.date_published.localeCompare(a.date_published) ||
+        filenames.get(a.url).localeCompare(filenames.get(b.url)),
+    )
+    .slice(0, 10)
+    .map((p) => new URL(p.url).pathname),
 );
 if (entries.length !== paths.size) errors.add("Atom entry count differs");
 for (const e of entries) {

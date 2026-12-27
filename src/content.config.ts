@@ -47,6 +47,7 @@ export const collections = {
     loader: glob({ base: "./src/content/posts", pattern: "**/*.md" }),
     schema: z.object({
       title: z.string(),
+      hidden: z.boolean().default(false),
       date: z.coerce.date(),
       permalink: z.string().regex(/^[a-z0-9+-]+$/),
       image: z.string().optional(),

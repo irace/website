@@ -7,6 +7,12 @@ Astro generates static HTML from Markdown and server-rendered React components. 
 - `pnpm check` type-checks the project, builds dist and checks the Jekyll URL inventory, file hashes, internal references and feed identities.
 - `pnpm preview --port 4333` serves the built site. After `pnpm exec playwright install chromium`, run `BASE_URL=http://127.0.0.1:4333 pnpm browser` to check HTTP responses and mobile and desktop layouts. Screenshots for visual comparison go into screenshots/. Set CHROMIUM_PATH to use an existing Chromium executable.
 
+## Hiding a post
+
+Add `hidden: true` between the opening `---` lines of a post in [src/content/posts](src/content/posts). Remove the line or set it to `false` to list it again. Rebuild and publish for the change to reach the live site.
+
+Hidden posts are unlisted, not private. They stay readable at the same URL with a `noindex` directive. They disappear from Latest writing, Selected writing, the archive, pagination and both feeds. Existing links in other articles and copies in feed readers can still lead readers to them.
+
 ## Editing the résumé
 
 Edit the Markdown files in [src/content/resume](src/content/resume). [introduction.md](src/content/resume/introduction.md) contains the contact details and opening paragraph. Each employer or school has its own file.

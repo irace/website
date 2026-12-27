@@ -1,8 +1,10 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import { posts, formatDate } from "../posts";
+import { load } from "cheerio";
 export async function getStaticPaths() {
-  const all = await posts();
+  // Keep historical page numbers stable even when a post is unlisted.
+  const all = await posts({ includeHidden: true });
   const count = Math.ceil(all.length / 3);
   return Array.from({ length: count - 1 }, (_, i) => ({
     params: { page: String(i + 2) },
@@ -10,10 +12,26 @@ export async function getStaticPaths() {
   }));
 }
 const { index, count, items } = Astro.props;
+const visible = items.filter((p) => !p.hidden);
+const articleIds = (html: string) =>
+  load(html)("[id]")
+    .toArray()
+    .map((el) => el.attribs.id);
+const visibleIds = new Set(visible.flatMap((p) => articleIds(p.html)));
+const missingIds = new Set(
+  items
+    .filter((p) => p.hidden)
+    .flatMap((p) => articleIds(p.html))
+    .filter((id) => !visibleIds.has(id)),
+);
 ---
 
 <Layout title={"Page " + index}>
-  {items.map((post) => (
+  {Array.from(missingIds, (id) => (
+    <span hidden id={id} />
+  ))}
+  {!visible.length && <a href="/writing/">All writing →</a>}
+  {visible.map((post) => (
     <article class="prose">
       <h2>
         <a href={post.url}>{post.title}</a>

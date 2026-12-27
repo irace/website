@@ -4,6 +4,7 @@ import "../styles/fonts.css";
 import "../styles/global.css";
 const {
   title,
+  noindex = false,
   image = "/public/bryan.png",
   description = "I’m Bryan – a software developer from Brooklyn, NY.",
   date,
@@ -27,6 +28,7 @@ const canonical = new URL(path, Astro.site);
     />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{label}</title>
+    {noindex && <meta name="robots" content="noindex" />}
     <meta name="description" content={description.slice(0, 200)} />
     <link rel="canonical" href={canonical} />
     <meta property="og:site_name" content="Bryan Irace" />

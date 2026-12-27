@@ -2,6 +2,7 @@
 
 - Preserve Bryan’s copy verbatim. Never rewrite, summarize or invent text in his voice. Derive homepage excerpts from the published paragraphs, retaining formatting and links.
 - Keep articles in src/content/posts as Markdown with title, date (YYYY-MM-DD), permalink (no slashes), and an optional image. Preserve published permalinks, including unusual spellings. Put images in static/images and use root-relative paths.
+- Use `hidden: true` in post front matter for unlisted articles. Preserve the direct URL and exclude them from generated listings and feeds.
 - Edit résumé content in src/content/resume/*.md. Keep dates in the paragraph immediately following each role heading and preserve existing anchors. See README.markdown for the format.
 - Edit homepage selections in src/pages/index.astro and talks in src/talking.json. Use one direct heading per page or section. Skip decorative subtitles.
 - Prefer static markup and CSS. Keep the résumé and tweet archive independent of the main layout.

@@ -7,8 +7,9 @@ import { posts, formatDate, openingParagraphs } from "../posts";
 
 const all = await posts();
 const latest = all[0];
-const selected = ["reblogging", "phish", "generalism", "reading"].map((slug) =>
-  all.find((p) => p.permalink === slug)!,
+const vibe = all.find((post) => post.permalink === "vibe");
+const selected = ["reblogging", "phish", "generalism", "reading"].flatMap(
+  (slug) => all.filter((p) => p.permalink === slug),
 );
 ---
 
@@ -23,37 +24,45 @@ const selected = ["reblogging", "phish", "generalism", "reading"].map((slug) =>
     </div>
     <Skyline />
   </div>
-  {["fn:1", "fn:2", "fnref:1", "fnref:2"].map((id) => (
-    <a class="old-note" id={id} href={"/vibe#" + id}>
-      Open footnote {id.split(":")[1]} in “Tim, don’t kill my vibe” →
-    </a>
-  ))}
-  <section class="latest">
-    <h2>
-      <Mark name="pen" />
-      Latest writing
-    </h2>
-    <article>
-      <h3>
-        <a href={latest.url}>{latest.title}</a>
-      </h3>
-      <p class="meta">
-        <time datetime={latest.date.toISOString()}>
-          {formatDate(latest.date)}
-        </time>{" "}
-        · {latest.minutes} min read
-      </p>
-      <div class="excerpt" set:html={openingParagraphs(latest)} />
-      <a class="continue" href={latest.url}>
-        Continue reading →
+  {["fn:1", "fn:2", "fnref:1", "fnref:2"].map((id) =>
+    vibe ? (
+      <a class="old-note" id={id} href={vibe.url + "#" + id}>
+        Open footnote {id.split(":")[1]} in “{vibe.title}” →
       </a>
-    </article>
-  </section>
-  <section class="selections">
-    <h2>
-      <Mark name="star" />
-      Selected writing<a href="/writing/">All writing →</a>
-    </h2>
-    <Entries items={selected} />
-  </section>
+    ) : (
+      <span hidden id={id} />
+    ),
+  )}
+  {latest && (
+    <section class="latest">
+      <h2>
+        <Mark name="pen" />
+        Latest writing
+      </h2>
+      <article>
+        <h3>
+          <a href={latest.url}>{latest.title}</a>
+        </h3>
+        <p class="meta">
+          <time datetime={latest.date.toISOString()}>
+            {formatDate(latest.date)}
+          </time>{" "}
+          · {latest.minutes} min read
+        </p>
+        <div class="excerpt" set:html={openingParagraphs(latest)} />
+        <a class="continue" href={latest.url}>
+          Continue reading →
+        </a>
+      </article>
+    </section>
+  )}
+  {selected.length > 0 && (
+    <section class="selections">
+      <h2>
+        <Mark name="star" />
+        Selected writing<a href="/writing/">All writing →</a>
+      </h2>
+      <Entries items={selected} />
+    </section>
+  )}
 </Layout>

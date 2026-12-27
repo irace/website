@@ -1,3 +1,4 @@
+import { sources } from "./post-sources.mjs";
 import { chromium } from "playwright";
 import { readFileSync, mkdirSync } from "node:fs";
 import assert from "node:assert/strict";
@@ -94,7 +95,10 @@ try {
           assert.equal(nav.x, navPosition, path + " navigation moved");
         }
         if (path === "/") {
-          assert.equal(await page.locator(".latest .continue").count(), 1);
+          assert.equal(
+            await page.locator(".latest .continue").count(),
+            Number(sources.some((post) => !post.hidden)),
+          );
           assert.equal(await page.locator(".latest .footnotes").count(), 0);
         }
         await page.evaluate(
