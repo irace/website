@@ -3,7 +3,7 @@ import Post from "../components/Post.astro";
 import { posts } from "../posts";
 import Layout from "../layouts/Layout.astro";
 export async function getStaticPaths() {
-  return (await posts({ includeHidden: true })).map((post) => ({
+  return (await posts()).map((post) => ({
     params: { slug: post.permalink },
     props: { post },
   }));
@@ -17,7 +17,6 @@ const { post } = Astro.props;
   description={post.summary}
   date={post.date}
   path={post.url}
-  noindex={post.hidden}
 >
   <Post post={post} />
 </Layout>

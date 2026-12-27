@@ -3,7 +3,7 @@ import Layout from "../layouts/Layout.astro";
 import { posts, formatDate } from "../posts";
 import { load } from "cheerio";
 export async function getStaticPaths() {
-  // Keep historical page numbers stable even when a post is unlisted.
+  // Keep historical page numbers stable even when a post is hidden.
   const all = await posts({ includeHidden: true });
   const count = Math.ceil(all.length / 3);
   return Array.from({ length: count - 1 }, (_, i) => ({

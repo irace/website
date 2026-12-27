@@ -9,9 +9,9 @@ Astro generates static HTML from Markdown and server-rendered React components. 
 
 ## Hiding a post
 
-Add `hidden: true` between the opening `---` lines of a post in [src/content/posts](src/content/posts). Remove the line or set it to `false` to list it again. Rebuild and publish for the change to reach the live site.
+Add `hidden: true` between the opening `---` lines of a post in [src/content/posts](src/content/posts). Remove the line or set it to `false` to restore it. Rebuild and publish for the change to reach the live site.
 
-Hidden posts are unlisted, not private. They stay readable at the same URL with a `noindex` directive. They disappear from Latest writing, Selected writing, the archive, pagination and both feeds. Existing links in other articles and copies in feed readers can still lead readers to them.
+Hidden posts are omitted from the build, homepage, archive, pagination and both feeds. Their direct URLs return 404. The Markdown source, static assets and previously delivered copies remain. `pnpm check` reports links to hidden posts without editing the linking pages.
 
 ## Editing the résumé
 

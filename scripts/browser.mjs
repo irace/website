@@ -1,4 +1,4 @@
-import { sources } from "./post-sources.mjs";
+import { sources, hiddenPaths } from "./post-sources.mjs";
 import { chromium } from "playwright";
 import { readFileSync, mkdirSync } from "node:fs";
 import assert from "node:assert/strict";
@@ -7,18 +7,31 @@ const files = Object.keys(JSON.parse(readFileSync("tests/jekyll.json")).files);
 const paths = files.map(
   (file) => "/" + file.replace(/index\.html$|\.html$/, ""),
 );
-const queue = [...paths];
+const hiddenUrls = new Set(
+  [...hiddenPaths].flatMap((path) => [
+    path,
+    path + ".html",
+    path + "/",
+    path + "/index.html",
+  ]),
+);
+const queue = [...new Set([...paths, ...hiddenUrls])];
 await Promise.all(
   Array.from({ length: 4 }, async () => {
     while (queue.length) {
       const path = queue.pop();
       const response = await fetch(base + encodeURI(path));
-      assert.equal(response.status, 200, path);
+      assert.equal(response.status, hiddenUrls.has(path) ? 404 : 200, path);
       await response.arrayBuffer();
     }
   }),
 );
-console.log(paths.length, "paths returned HTTP 200");
+console.log(
+  paths.filter((path) => !hiddenUrls.has(path)).length,
+  "paths returned HTTP 200,",
+  hiddenUrls.size,
+  "hidden URL variants returned HTTP 404",
+);
 const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM_PATH,
 });
@@ -53,7 +66,8 @@ try {
       "/reading",
     ];
     for (const path of paths.filter(
-      (path, i) => files[i].endsWith(".html") && path !== "/tweets/",
+      (path, i) =>
+        files[i].endsWith(".html") && path !== "/tweets/" && !hiddenUrls.has(path),
     )) {
       await page.goto(base + path, { waitUntil: "load" });
       await page.evaluate(() => document.fonts.ready);

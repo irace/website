@@ -1,4 +1,4 @@
-import { sources } from "./post-sources.mjs";
+import { sources, hiddenPaths } from "./post-sources.mjs";
 import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { load } from "cheerio";
@@ -30,6 +30,8 @@ function anchor($, id) {
 }
 let anchors = 0;
 for (const [file, expected] of Object.entries(files)) {
+  if (file.endsWith(".html") && hiddenPaths.has("/" + file.slice(0, -5)))
+    continue;
   if (!built.has("/" + file)) {
     errors.add("Missing " + file);
     continue;
@@ -56,7 +58,16 @@ for (const [file, $] of pages) {
     const url = new URL(value, origin + path);
     if (url.hostname !== "irace.me") return;
     count++;
-    const dest = target(decodeURIComponent(url.pathname));
+    const pathname = decodeURIComponent(url.pathname);
+    const dest = target(pathname);
+    // Preserve authored references, but report links that now intentionally 404.
+    if (
+      !dest &&
+      hiddenPaths.has(pathname.replace(/(?:\.html|\/index\.html|\/)$/, ""))
+    ) {
+      console.warn("Link to hidden post:", path, "→", value);
+      return;
+    }
     if (
       !dest ||
       (url.hash &&
@@ -83,14 +94,9 @@ const excerpt = paragraphs(home, ".latest .excerpt > p");
 if (JSON.stringify(opening) !== JSON.stringify(excerpt))
   errors.add("Latest writing must use the original opening paragraphs");
 const xml = load(read("feed.xml"), { xml: true });
-const hiddenPaths = new Set(sources.filter((p) => p.hidden).map((p) => p.path));
 const archive = pages.get("/writing/index.html");
 for (const { path, hidden } of sources) {
-  const article = pages.get(path + ".html");
-  if (
-    !article ||
-    !!article('meta[name="robots"][content="noindex"]').length !== hidden
-  )
+  if (hidden ? target(path) : !pages.has(path + ".html"))
     errors.add("Visibility mismatch " + path);
   if (
     feed.items.filter((p) => p.url === origin + path).length !== Number(!hidden)
