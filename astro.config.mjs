@@ -15,7 +15,7 @@ export default defineConfig({
           // Vite's public file middleware needs an explicit filename.
           server.middlewares.use((req, res, next) => {
             req.url = req.url?.replace(
-              /^\/(resume|tweets)\/(?=\?|$)/,
+              /^\/(tweets)\/(?=\?|$)/,
               "/$1/index.html",
             );
             next();

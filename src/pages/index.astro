@@ -4,7 +4,7 @@ import Entries from "../components/Entries";
 import Skyline from "../components/Skyline";
 import Mark from "../components/Mark.astro";
 import { posts } from "../posts";
-import talks from "../talking.json";
+import Post from "../components/Post.astro";
 const all = await posts();
 const selected = ["reblogging", "phish", "generalism", "reading"].map((slug) =>
   all.find((p) => p.permalink === slug)!,
@@ -12,12 +12,6 @@ const selected = ["reblogging", "phish", "generalism", "reading"].map((slug) =>
 ---
 
 <Layout>
-  <!-- The former homepage displayed /vibe in full. Show a direct link for old bookmarks. -->
-  {["fn:1", "fn:2", "fnref:1", "fnref:2"].map((id) => (
-    <a class="old-note" id={id} href={"/vibe#" + id}>
-      Open footnote {id.split(":")[1]} in “Tim, don’t kill my vibe” →
-    </a>
-  ))}
   <div class="intro">
     <div>
       <h1>Bryan Irace</h1>
@@ -30,25 +24,21 @@ const selected = ["reblogging", "phish", "generalism", "reading"].map((slug) =>
     </div>
     <Skyline />
   </div>
-  <section>
+  {/* Keep original homepage footnote links useful when a new post takes over. */}
+  {all[0].permalink !== "vibe" &&
+    ["fn:1", "fn:2", "fnref:1", "fnref:2"]
+      .filter((id) => !all[0].html.includes('id="' + id + '"'))
+      .map((id) => (
+        <a class="old-note" id={id} href={"/vibe#" + id}>
+          Open footnote {id.split(":")[1]} in “Tim, don’t kill my vibe” →
+        </a>
+      ))}
+  <Post post={all[0]} featured />
+  <section class="selections">
     <h2>
       <Mark name="star" />
-      Selected writing
+      Selected writing<a href="/writing/">All writing →</a>
     </h2>
     <Entries items={selected} />
-  </section>
-  <section>
-    <h2>
-      <Mark name="pen" />
-      Recent writing<a href="/writing/">All writing →</a>
-    </h2>
-    <Entries items={all.slice(0, 3)} />
-  </section>
-  <section>
-    <h2>
-      <Mark name="mic" />
-      Selected talks<a href="/talking/">All talks →</a>
-    </h2>
-    <Entries items={talks.speaking.slice(0, 3)} />
   </section>
 </Layout>

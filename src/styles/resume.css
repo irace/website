@@ -1,0 +1,154 @@
+.resume {
+  line-height: 1.6;
+  font-size: 16px;
+  letter-spacing: -0.012em;
+}
+.resume .contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.25rem;
+  margin: 12px 0 24px;
+  color: var(--quiet);
+  font-size: 15px;
+}
+.resume .summary {
+  font: 21px/1.5 var(--serif);
+  max-width: 65ch;
+}
+.resume section {
+  border-top: 1px solid var(--rule);
+  padding-top: 30px;
+  margin-top: 40px;
+}
+.resume h2 {
+  font-size: 30px;
+  margin-bottom: 20px;
+}
+.resume h2 img {
+  border-radius: 7px;
+  object-fit: contain;
+}
+.resume h3 {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 16px;
+  flex-wrap: wrap;
+  font-size: 18px;
+  font-weight: 620;
+  line-height: 1.35;
+  letter-spacing: -0.025em;
+  margin: 26px 0 9px;
+  break-after: avoid;
+}
+.resume h3 span {
+  font-size: 14px;
+  font-weight: 430;
+  color: var(--quiet);
+  letter-spacing: 0;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.resume h2 + h3 {
+  margin-top: 0;
+}
+.resume ul {
+  padding-left: 1.25em;
+}
+.resume li {
+  padding-left: 0.25em;
+  margin-top: 0.38em;
+}
+.resume li::marker {
+  color: var(--accent);
+}
+.resume p + p,
+.resume ul + p,
+.resume p + ul {
+  margin-top: 1em;
+}
+@media (max-width: 660px) {
+  .resume .contact {
+    font-size: 14px;
+    gap: 4px 14px;
+  }
+  .resume .summary {
+    font-size: 19px;
+  }
+  .resume h3 {
+    flex-direction: column;
+  }
+  .resume h2 {
+    font-size: 26px;
+  }
+}
+@media print {
+  @page {
+    size: letter;
+    margin: 0.55in 0.65in;
+  }
+  body:has(.resume) {
+    --paper: white;
+    --ink: #111;
+    --quiet: #444;
+    --accent: #184786;
+    padding: 0;
+    max-width: none;
+  }
+  body:has(.resume) :is(header, footer) {
+    display: none;
+  }
+  main:has(.resume) {
+    padding: 0;
+  }
+  .resume {
+    font-size: 10pt;
+    line-height: 1.37;
+  }
+  .resume h1 {
+    font-size: 28pt;
+  }
+  .resume .contact {
+    margin: 4pt 0 9pt;
+    font-size: 10pt;
+  }
+  .resume .summary {
+    font-size: 12pt;
+  }
+  .resume section {
+    margin-top: 14pt;
+    padding-top: 10pt;
+  }
+  .resume h2 {
+    font-size: 16pt;
+    margin-bottom: 7pt;
+    break-after: avoid;
+  }
+  .resume h2 img {
+    width: 22px;
+    height: 22px;
+  }
+  .resume h3 {
+    font-size: 11pt;
+    margin: 9pt 0 4pt;
+    flex-direction: row;
+  }
+  .resume h3 span {
+    font-size: 9pt;
+  }
+  .resume li {
+    margin-top: 2pt;
+    break-inside: avoid;
+  }
+  .resume p + p,
+  .resume ul + p,
+  .resume p + ul {
+    margin-top: 6pt;
+  }
+  .resume #tumblr {
+    break-before: page;
+    border: 0;
+    margin: 0;
+    padding: 0;
+  }
+}

@@ -13,9 +13,9 @@ The workflow checks pull requests. Before merging the migration, switch the Page
 
 ## Compatibility
 
-tests/jekyll.json was generated with `node scripts/baseline.mjs /path/to/_site` against a separate Jekyll build of 1ba5021 using the GitHub Pages gem on Linux. The original macOS-only Bundler lock was re-resolved for that disposable build. The inventory records every emitted file, historical post metadata and HTML fragment targets. The old homepage's four footnote bookmarks now expose a link to the corresponding note in /vibe. Pagination retains the original three-post grouping.
+tests/jekyll.json was generated with `node scripts/baseline.mjs /path/to/_site` against a separate Jekyll build of 1ba5021 using the GitHub Pages gem on Linux. The original macOS-only Bundler lock was re-resolved for that disposable build. The inventory records every emitted file, historical post metadata and HTML fragment targets. The homepage renders the full latest post, including its footnotes. Pagination retains the original three-post grouping.
 
-GitHub Pages resolves /vibe through vibe.html. `scripts/paths.mjs` restores that output shape after Astro builds. Pages like /writing/ use directory indexes. The static directory includes the old public assets, résumé, tweet archive and historical root files for URL compatibility.
+GitHub Pages resolves /vibe through vibe.html. `scripts/paths.mjs` restores that output shape after Astro builds. Pages like /writing/ use directory indexes. The static directory includes the old public assets, legacy résumé stylesheet, tweet archive and historical root files for URL compatibility.
 
 ## License
 

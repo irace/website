@@ -3,7 +3,7 @@ title: About
 layout: ../layouts/Page.astro
 ---
 
-I’m Bryan–a software developer from NY, currently working at [Stripe](https://stripe.com). You can follow me on [Twitter](http://twitter.com/irace) or on <a rel="me" href="https://mastodon.social/@irace">Mastodon</a>. [Here’s my résumé](https://irace.me/resume).
+I’m Bryan, a software developer from New York, currently working at [Stripe](https://stripe.com). You can follow me on [Twitter](http://twitter.com/irace) or on <a rel="me" href="https://mastodon.social/@irace">Mastodon</a>. [Here’s my résumé](/resume/).
 
 Prior to Stripe, I was a founding team member and CTO at a company called [Prefer](https://angel.co/prefer-2) (founded by [Scott Belsky](https://twitter.com/scottbelsky) of Adobe/Behance). We worked on Prefer – a platform for the future of good jobs and independent work – for over three years but eventually shut it down in January 2019. I’m very sad that we couldn’t make it work, but am incredibly grateful for the opportunity to work on such an ambitious project along with such an amazing group of people.
 
@@ -12,3 +12,13 @@ I led development on [Tumblr for iOS](https://itunes.apple.com/us/app/tumblr/id3
 Prior to Tumblr, I worked in [Goldman Sachs](http://gs.com)’ investment research technology division. I ostensibly had the very first Mac on the GS network, while building the iPad app which would become Goldman’s first in the App Store.
 
 Previously, I studied computer science and mathematics at [Boston College](http://www.bc.edu/schools/cas/cs/).
+
+You can also browse my [past talks and podcast appearances](/talking/).
+
+## Selected press
+
+- [The Vibe Shift Amongst Apple Developers](https://spyglass.org/vibe-coding-apple-devs/) · Spyglass, 2025
+- [App Store Vibes](https://www.macstories.net/linked/app-store-vibes/) · MacStories, 2025
+- [Bryan Irace on finding the middle in NYC](https://medium.com/life-at-stripe/bryan-irace-on-finding-the-middle-in-nyc-4551dedc9225) · Life at Stripe, 2020
+- [We Need a “Safari View Controller”](https://daringfireball.net/linked/2014/12/20/irace-safari) · Daring Fireball, 2014
+- [Born on the web, Tumblr meets the challenges of going native on iPhone](https://www.theverge.com/2012/11/21/3675324/tumblr-native-app-iphone) · The Verge, 2012

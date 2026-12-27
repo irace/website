@@ -1,3 +1,6 @@
+import { imageSize } from "image-size";
+import { readFileSync } from "node:fs";
+const dimensions = new Map<string, ReturnType<typeof imageSize>>();
 import { getCollection } from "astro:content";
 import { load } from "cheerio";
 export async function posts() {
@@ -10,6 +13,18 @@ export async function posts() {
         throw Error("Missing HTML or duplicate permalink: " + slug);
       seen.add(slug);
       const $ = load(rendered.html, null, false);
+      $('img[src^="/images/"]').each((_, el) => {
+        const img = $(el);
+        const src = img.attr("src")!;
+        const size =
+          dimensions.get(src) ?? imageSize(readFileSync("static" + src));
+        dimensions.set(src, size);
+        if (!img.attr("width") && !img.attr("height"))
+          img.attr({ width: String(size.width), height: String(size.height) });
+        else img.css("aspect-ratio", "auto " + size.width + "/" + size.height);
+      });
+      // Use the authored tweet text and links without injecting resizable widgets.
+      $('script[src*="platform.twitter.com/widgets.js"]').remove();
       // Preserve Jekyll footnote targets and return links, including repeated references.
       $('[id],[href^="#"]').each((_, el) => {
         for (const attr of ["id", "href"]) {

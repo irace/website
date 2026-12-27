@@ -25,6 +25,14 @@ mkdirSync("screenshots", { recursive: true });
 try {
   for (const width of [390, 1152]) {
     const page = await browser.newPage({ viewport: { width, height: 950 } });
+    await page.addInitScript(() => {
+      window.layoutShift = 0;
+      new PerformanceObserver((list) => {
+        for (const entry of list.getEntries())
+          if (!entry.hadRecentInput) window.layoutShift += entry.value;
+      }).observe({ type: "layout-shift", buffered: true });
+    });
+    let navPosition;
     await page.route("**/*", (route) =>
       route
         .request()
@@ -37,14 +45,14 @@ try {
       "/",
       "/writing/",
       "/talking/",
+      "/resume/",
       "/about/",
       "/vibe",
       "/graphql",
       "/reading",
     ];
     for (const path of paths.filter(
-      (path, i) =>
-        files[i].endsWith(".html") && !["/tweets/", "/resume/"].includes(path),
+      (path, i) => files[i].endsWith(".html") && path !== "/tweets/",
     )) {
       await page.goto(base + path, { waitUntil: "load" });
       await page.evaluate(() => document.fonts.ready);
@@ -63,7 +71,18 @@ try {
           .map((i) => i.src),
       );
       assert.deepEqual(missing, [], path);
-      if (samples.includes(path))
+      if (samples.includes(path)) {
+        const nav = await page.locator("header nav").boundingBox();
+        navPosition ??= nav.x;
+        assert.equal(nav.x, navPosition, path + " navigation moved");
+        await page.evaluate(
+          () =>
+            new Promise((r) =>
+              requestAnimationFrame(() => requestAnimationFrame(() => r())),
+            ),
+        );
+        const shift = await page.evaluate(() => window.layoutShift);
+        assert.ok(shift < 0.005, path + " layout shift " + shift);
         await page.screenshot({
           path:
             "screenshots/" +
@@ -72,6 +91,7 @@ try {
             width +
             ".png",
         });
+      }
     }
     console.log(width, "px passed");
     await page.close();
