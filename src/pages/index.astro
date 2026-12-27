@@ -1,0 +1,54 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Entries from "../components/Entries";
+import Skyline from "../components/Skyline";
+import Mark from "../components/Mark.astro";
+import { posts } from "../posts";
+import talks from "../talking.json";
+const all = await posts();
+const selected = ["reblogging", "phish", "generalism", "reading"].map((slug) =>
+  all.find((p) => p.permalink === slug)!,
+);
+---
+
+<Layout>
+  <!-- The former homepage displayed /vibe in full. Show a direct link for old bookmarks. -->
+  {["fn:1", "fn:2", "fnref:1", "fnref:2"].map((id) => (
+    <a class="old-note" id={id} href={"/vibe#" + id}>
+      Open footnote {id.split(":")[1]} in “Tim, don’t kill my vibe” →
+    </a>
+  ))}
+  <div class="intro">
+    <div>
+      <h1>Bryan Irace</h1>
+      <p>
+        I’m a software developer from New York. I work at{" "}
+        <a href="https://stripe.com">Stripe</a> and previously helped build{" "}
+        <a href="/prefer">Prefer</a> and{" "}
+        <a href="/tumblr-ios-extension">Tumblr for iOS</a>.
+      </p>
+    </div>
+    <Skyline />
+  </div>
+  <section>
+    <h2>
+      <Mark name="star" />
+      Selected writing
+    </h2>
+    <Entries items={selected} />
+  </section>
+  <section>
+    <h2>
+      <Mark name="pen" />
+      Recent writing<a href="/writing/">All writing →</a>
+    </h2>
+    <Entries items={all.slice(0, 3)} />
+  </section>
+  <section>
+    <h2>
+      <Mark name="mic" />
+      Selected talks<a href="/talking/">All talks →</a>
+    </h2>
+    <Entries items={talks.speaking.slice(0, 3)} />
+  </section>
+</Layout>

@@ -1,5 +1,31 @@
 {
+  "name": "irace-me",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node scripts/paths.mjs",
+    "preview": "astro preview",
+    "check": "astro check && pnpm build && node scripts/check.mjs",
+    "browser": "node scripts/browser.mjs"
+  },
+  "packageManager": "pnpm@11.25.0",
   "dependencies": {
-    "tachyons-sass": "^4.9.5"
+    "@astrojs/react": "^7.1.11",
+    "@fontsource-variable/inter": "^6.0.0",
+    "@fontsource-variable/source-serif-4": "^6.0.0",
+    "astro": "^7.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "cheerio": "^1.2.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3",
+    "prettier-plugin-astro": "^1.1.2",
+    "typescript": "^6.0.3"
   }
 }

@@ -1,0 +1,29 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { posts, formatDate } from "../posts";
+export async function getStaticPaths() {
+  const all = await posts();
+  const count = Math.ceil(all.length / 3);
+  return Array.from({ length: count - 1 }, (_, i) => ({
+    params: { page: String(i + 2) },
+    props: { index: i + 2, count, items: all.slice(3 * i + 3, 3 * i + 6) },
+  }));
+}
+const { index, count, items } = Astro.props;
+---
+
+<Layout title={"Page " + index}>
+  {items.map((post) => (
+    <article class="prose">
+      <h2>
+        <a href={post.url}>{post.title}</a>
+      </h2>
+      <p class="meta">{formatDate(post.date)}</p>
+      <Fragment set:html={post.html} />
+    </article>
+  ))}
+  <nav>
+    {index < count && <a href={"/page" + (index + 1) + "/"}>← Older</a>}
+    <a href={index === 2 ? "/" : "/page" + (index - 1) + "/"}>Newer →</a>
+  </nav>
+</Layout>

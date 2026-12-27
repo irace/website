@@ -1,0 +1,28 @@
+---
+import { posts, formatDate } from "../posts";
+import Layout from "../layouts/Layout.astro";
+export async function getStaticPaths() {
+  return (await posts()).map((post) => ({
+    params: { slug: post.permalink },
+    props: { post },
+  }));
+}
+const { post } = Astro.props;
+---
+
+<Layout
+  title={post.title}
+  image={post.image}
+  description={post.summary}
+  date={post.date}
+  path={post.url}
+>
+  <article class="prose">
+    <h1>{post.title}</h1>
+    <p class="meta">
+      <time datetime={post.date.toISOString()}>{formatDate(post.date)}</time> ·{" "}
+      {post.minutes} min read
+    </p>
+    <Fragment set:html={post.html} />
+  </article>
+</Layout>

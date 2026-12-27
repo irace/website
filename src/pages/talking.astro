@@ -1,0 +1,17 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Entries from "../components/Entries";
+import talks from "../talking.json";
+---
+
+<Layout title="Talking">
+  <h1>Talking</h1>
+  <section>
+    <h2>Speaking</h2>
+    <Entries items={talks.speaking} />
+  </section>
+  <section>
+    <h2>Podcasts</h2>
+    <Entries items={talks.podcasts} />
+  </section>
+</Layout>

@@ -1,0 +1,20 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Entries from "../components/Entries";
+import { posts } from "../posts";
+const all = await posts();
+const years = [...new Set(all.map((p) => p.date.getUTCFullYear()))];
+---
+
+<Layout title="Writing">
+  <h1>Writing</h1>
+  {years.map((year) => (
+    <section>
+      <h2 id={year + "-ref"}>{year}</h2>
+      <Entries
+        archive
+        items={all.filter((p) => p.date.getUTCFullYear() === year)}
+      />
+    </section>
+  ))}
+</Layout>
