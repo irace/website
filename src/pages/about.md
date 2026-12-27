@@ -1,5 +1,6 @@
 ---
 title: About
+press: true
 layout: ../layouts/Page.astro
 ---
 
@@ -14,11 +15,3 @@ Prior to Tumblr, I worked in [Goldman Sachs](http://gs.com)’ investment resear
 Previously, I studied computer science and mathematics at [Boston College](http://www.bc.edu/schools/cas/cs/).
 
 [Talks and podcasts](/talking/)
-
-## Selected press
-
-- [The Vibe Shift Amongst Apple Developers](https://spyglass.org/vibe-coding-apple-devs/) · Spyglass, 2025
-- [App Store Vibes](https://www.macstories.net/linked/app-store-vibes/) · MacStories, 2025
-- [Bryan Irace on finding the middle in NYC](https://medium.com/life-at-stripe/bryan-irace-on-finding-the-middle-in-nyc-4551dedc9225) · Life at Stripe, 2020
-- [We Need a “Safari View Controller”](https://daringfireball.net/linked/2014/12/20/irace-safari) · Daring Fireball, 2014
-- [Born on the web, Tumblr meets the challenges of going native on iPhone](https://www.theverge.com/2012/11/21/3675324/tumblr-native-app-iphone) · The Verge, 2012

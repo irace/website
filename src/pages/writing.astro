@@ -1,6 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Entries from "../components/Entries";
+import press from "../press.json";
 import { posts } from "../posts";
 const all = await posts({ includeHidden: true });
 const years = [...new Set(all.map((p) => p.date.getUTCFullYear()))];
@@ -16,7 +17,13 @@ const years = [...new Set(all.map((p) => p.date.getUTCFullYear()))];
     return (
       <section>
         <h2 id={year + "-ref"}>{year}</h2>
-        <Entries archive items={visible} />
+        <Entries
+          archive
+          items={visible.map((post) => ({
+            ...post,
+            coverage: press.filter((item) => item.post === post.permalink),
+          }))}
+        />
       </section>
     );
   })}

@@ -1,0 +1,114 @@
+[
+  {
+    "publication": "Spyglass",
+    "title": "The Vibe Shift Amongst Apple Developers",
+    "url": "https://spyglass.org/vibe-coding-apple-devs/",
+    "date": "2025-03-26",
+    "post": "vibe"
+  },
+  {
+    "publication": "Michael Tsai",
+    "title": "Tim, Don’t Kill My Vibe",
+    "url": "https://mjtsai.com/blog/2025/03/24/tim-dont-kill-my-vibe/",
+    "date": "2025-03-24",
+    "post": "vibe"
+  },
+  {
+    "publication": "Daring Fireball",
+    "title": "Bryan Irace: 'Tim, don't kill my vibe'",
+    "url": "https://daringfireball.net/linked/2025/03/24/irace-vibe-killing",
+    "date": "2025-03-24",
+    "post": "vibe"
+  },
+  {
+    "publication": "MacStories",
+    "title": "App Store Vibes",
+    "url": "https://www.macstories.net/linked/app-store-vibes/",
+    "date": "2025-03-24",
+    "post": "vibe"
+  },
+  {
+    "publication": "Daring Fireball",
+    "title": "Bryan Irace on Instagram's Continuing Descent Into a Facebook-Like Algorithm-Driven Garbage Experience",
+    "url": "https://daringfireball.net/linked/2020/09/07/irace-instagram",
+    "date": "2020-09-07"
+  },
+  {
+    "publication": "Life at Stripe",
+    "title": "Bryan Irace on finding the middle in NYC",
+    "url": "https://medium.com/life-at-stripe/bryan-irace-on-finding-the-middle-in-nyc-4551dedc9225",
+    "date": "2020-02-06"
+  },
+  {
+    "publication": "MacStories",
+    "title": "Mixing and Matching Devices and Services Has Advantages in a Highly Competitive Tech World",
+    "url": "https://www.macstories.net/linked/mixing-and-matching-devices-and-services-has-advantages-in-a-highly-competitive-tech-world/",
+    "date": "2018-08-09",
+    "post": "polyecosystamory"
+  },
+  {
+    "publication": "MacStories",
+    "title": "The Problem of Many Siris",
+    "url": "https://www.macstories.net/linked/the-problem-of-many-siris/",
+    "date": "2018-02-08",
+    "post": "siri"
+  },
+  {
+    "publication": "The Verge",
+    "title": "Verizon is killing Tumblr’s fight for net neutrality",
+    "url": "https://www.theverge.com/2017/6/21/15816974/verizon-tumblr-net-neutrality-internet-politics-david-karp",
+    "date": "2017-06-21"
+  },
+  {
+    "publication": "MacStories",
+    "title": "Apple, Client-Side Applications and Being “Good at Web Services”",
+    "url": "https://www.macstories.net/linked/apple-client-side-applications-and-being-good-at-web-services/",
+    "date": "2016-07-05",
+    "post": "services"
+  },
+  {
+    "publication": "MacStories",
+    "title": "Reddit App Takedowns Expose Serious App Review Flaws",
+    "url": "https://www.macstories.net/ios/reddit-app-takedowns-expose-serious-app-review-flaws/",
+    "date": "2016-04-18"
+  },
+  {
+    "publication": "MacStories",
+    "title": "iOS 9 and Safari View Controller: The Future of Web Views",
+    "url": "https://www.macstories.net/stories/ios-9-and-safari-view-controller-the-future-of-web-views/",
+    "date": "2015-06-24",
+    "post": "safari-vc"
+  },
+  {
+    "publication": "iMore",
+    "title": "Safari view controller' will bring persistent logins to web view in iPhone and iPad apps",
+    "url": "https://www.imore.com/safari-view-controller-will-bring-persistent-logins-web-view-ios-apps",
+    "date": "2015-06-08",
+    "post": "safari-vc"
+  },
+  {
+    "publication": "Daring Fireball",
+    "title": "Bryan Irace: 'We Need a “Safari View Controller” ’",
+    "url": "https://daringfireball.net/linked/2014/12/20/irace-safari",
+    "date": "2014-12-20",
+    "post": "safari-vc"
+  },
+  {
+    "publication": "The Verge",
+    "title": "Tumblr declares war on the internet's identity crisis",
+    "url": "https://www.theverge.com/2014/5/6/5684212/tumblr-declares-war-on-the-internets-identity-crisis",
+    "date": "2014-05-06"
+  },
+  {
+    "publication": "The Verge",
+    "title": "Tumblr launches its long-awaited app for iPad",
+    "url": "https://www.theverge.com/2012/12/19/3786308/tumblr-for-ipad",
+    "date": "2012-12-19"
+  },
+  {
+    "publication": "The Verge",
+    "title": "Born on the web, Tumblr meets the challenges of going native on iPhone",
+    "url": "https://www.theverge.com/2012/11/21/3675324/tumblr-native-app-iphone",
+    "date": "2012-11-21"
+  }
+]

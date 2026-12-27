@@ -1,4 +1,9 @@
-type Entry = { title: string; url: string; date: Date | string };
+type Entry = {
+  title: string;
+  url: string;
+  date: Date | string;
+  coverage?: { publication: string; title: string; url: string }[];
+};
 export default function Entries({
   items,
   archive = false,
@@ -8,7 +13,7 @@ export default function Entries({
 }) {
   return (
     <ul className="entries">
-      {items.map(({ title, url, date }) => {
+      {items.map(({ title, url, date, coverage }) => {
         const d = new Date(date);
         return (
           <li key={url}>
@@ -27,6 +32,21 @@ export default function Entries({
                   : d.getUTCFullYear()}
               </time>
             </a>
+            {coverage && coverage.length > 0 && (
+              <div className="coverage">
+                <span>Related coverage</span>
+                {coverage.map((item) => (
+                  <a
+                    key={item.url}
+                    href={item.url}
+                    title={item.title}
+                    aria-label={item.publication + " — " + item.title}
+                  >
+                    {item.publication}
+                  </a>
+                ))}
+              </div>
+            )}
           </li>
         );
       })}

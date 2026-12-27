@@ -1,11 +1,13 @@
 ---
 import Layout from "./Layout.astro";
-const { title } = Astro.props.frontmatter;
+import Press from "../components/Press.astro";
+const { title, press } = Astro.props.frontmatter;
 ---
 
 <Layout title={title}>
   <article class="prose">
     <h1>{title}</h1>
     <slot />
+    {press && <Press />}
   </article>
 </Layout>
