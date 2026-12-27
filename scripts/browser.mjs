@@ -67,7 +67,9 @@ try {
     ];
     for (const path of paths.filter(
       (path, i) =>
-        files[i].endsWith(".html") && path !== "/tweets/" && !hiddenUrls.has(path),
+        files[i].endsWith(".html") &&
+        path !== "/tweets/" &&
+        !hiddenUrls.has(path),
     )) {
       await page.goto(base + path, { waitUntil: "load" });
       await page.evaluate(() => document.fonts.ready);
@@ -130,6 +132,39 @@ try {
             "-" +
             width +
             ".png",
+        });
+      }
+    }
+    if (paths.includes("/vibe") && !hiddenUrls.has("/vibe")) {
+      await page.emulateMedia({ colorScheme: width < 600 ? "dark" : "light" });
+      await page.goto(base + "/vibe");
+      await page.evaluate(() => document.fonts.ready);
+      const sections = page.locator(
+        ".prose > :is(.footnotes,.related-coverage)",
+      );
+      if ((await sections.count()) === 2) {
+        const metrics = await sections.evaluateAll((nodes) =>
+          nodes.map((section) => {
+            const heading = section.querySelector("h2");
+            return [
+              getComputedStyle(heading).fontSize,
+              heading.getBoundingClientRect().top -
+                section.getBoundingClientRect().top,
+            ];
+          }),
+        );
+        assert.deepEqual(
+          metrics[0],
+          metrics[1],
+          "Mismatched article section headings",
+        );
+        await sections
+          .first()
+          .evaluate((node) =>
+            window.scrollBy(0, node.getBoundingClientRect().top - 80),
+          );
+        await page.screenshot({
+          path: "screenshots/vibe-end-" + width + ".png",
         });
       }
     }

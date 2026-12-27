@@ -11,7 +11,10 @@ const coverage = press
 ---
 
 {coverage.length > 0 && (
-  <section id={permalink ? "related-coverage" : "press"}>
+  <section
+    class:list={{ "related-coverage": permalink }}
+    id={permalink ? "related-coverage" : "press"}
+  >
     <h2 id={permalink ? undefined : "selected-press"}>
       {permalink ? "Related coverage" : "Press"}
     </h2>
@@ -34,15 +37,31 @@ const coverage = press
     padding: 0;
   }
   li {
-    border-top: 1px solid var(--rule);
-    padding: 16px 0;
+    text-wrap: balance;
     line-height: 1.4;
+  }
+  li + li {
+    margin-top: 18px;
+  }
+  li > a {
+    text-decoration: none;
+  }
+  li > a:is(:hover, :focus-visible) {
+    text-decoration: underline;
+  }
+  .related-coverage li {
+    font-size: clamp(17px, 1.8vw, 18px);
   }
   li div {
     font:
-      500 14px/1.55 system-ui,
+      500 13px/1.55 system-ui,
       sans-serif;
     color: var(--quiet);
-    margin-bottom: 4px;
+    margin-bottom: 2px;
+    text-wrap: pretty;
+  }
+  time {
+    font: inherit;
+    font-weight: 400;
   }
 </style>

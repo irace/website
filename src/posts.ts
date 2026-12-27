@@ -40,6 +40,18 @@ export async function posts({ includeHidden = false } = {}) {
             );
         }
       });
+      // Keep return links beside the last word and avoid emoji glyphs on iOS.
+      $("a[data-footnote-backref]").each((_, el) => {
+        const previous = el.prev;
+        if (previous?.type === "text")
+          previous.data = previous.data.trimEnd() + "\u00a0";
+        $(el)
+          .contents()
+          .first()
+          .replaceWith(
+            '<svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4v3a3 3 0 0 1-3 3H2m4-4-4 4 4 4"/></svg>',
+          );
+      });
       const summary = $("p").first().text();
       return {
         ...data,
