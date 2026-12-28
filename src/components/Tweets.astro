@@ -17,6 +17,12 @@
 </script>
 
 <style is:global>
+  /* The widget paints its own theme. Keep the iframe canvas transparent. */
+  .twitter-tweet-rendered iframe {
+    color-scheme: light;
+    border-radius: 12px;
+  }
+
   /* X leaves the original quote beside its error frame for unavailable tweets. */
   .twitter-tweet-rendered:has(+ blockquote.twitter-tweet) {
     height: 0;

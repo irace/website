@@ -34,7 +34,7 @@ export default function Entries({
             </a>
             {coverage && coverage.length > 0 && (
               <div className="coverage">
-                <span>Related coverage</span>
+                <span>Coverage</span>
                 {coverage.map((item) => (
                   <a
                     key={item.url}

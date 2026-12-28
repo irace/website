@@ -70,6 +70,10 @@ h2 img {
   object-fit: contain;
   border-radius: 5px;
 }
+#stripe h2 img {
+  color-scheme: only light;
+  forced-color-adjust: none;
+}
 section {
   scroll-margin-top: 20px;
   margin-top: 52px;
