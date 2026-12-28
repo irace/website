@@ -1,4 +1,5 @@
 ---
+import Tweets from "../components/Tweets.astro";
 import { readFileSync } from "node:fs";
 import { getCollection } from "astro:content";
 import { load } from "cheerio";
@@ -52,45 +53,26 @@ const entries = files
       <h1>{profile.name}</h1>
       <div class="contact">
         <a href={profile.website}>{new URL(profile.website).hostname}</a>
+        <span aria-hidden="true">/</span>
         <a href={"mailto:" + profile.email}>{profile.email}</a>
+        <span aria-hidden="true">/</span>
         <span>{profile.location}</span>
       </div>
       <Fragment set:html={intro.rendered.html} />
       {entries.map(
-        ({
-          anchor,
-          name,
-          logo,
-          wordmark,
-          html,
-          testimonial,
-          feature,
-          gallery,
-        }) => (
+        ({ anchor, name, logo, html, testimonial, feature, gallery }) => (
           <section id={anchor}>
             <h2>
-              {wordmark ? (
-                <img
-                  class="wordmark"
-                  src={logo}
-                  width="77"
-                  height="32"
-                  alt={name}
-                />
-              ) : (
-                <>
-                  <img src={logo} width="32" height="32" alt="" /> {name}
-                </>
-              )}
+              <img src={logo} width="32" height="32" alt="" /> {name}
             </h2>
             <Fragment set:html={html} />
             {testimonial && (
               <figure class="sample testimonial">
-                <blockquote set:html={marked.parseInline(testimonial.quote)} />
-                <figcaption>
-                  — {testimonial.author}{" "}
+                <blockquote class="twitter-tweet">
+                  <p set:html={marked.parseInline(testimonial.quote)} />—{" "}
+                  {testimonial.author}{" "}
                   <a href={testimonial.url}>{testimonial.date}</a>
-                </figcaption>
+                </blockquote>
               </figure>
             )}
             {feature && (
@@ -118,5 +100,6 @@ const entries = files
         ),
       )}
     </main>
+    <Tweets />
   </body>
 </html>

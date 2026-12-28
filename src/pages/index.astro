@@ -8,7 +8,7 @@ import { posts, formatDate, openingParagraphs } from "../posts";
 const all = await posts();
 const latest = all[0];
 const vibe = all.find((post) => post.permalink === "vibe");
-const selected = ["reblogging", "phish", "generalism", "reading"].flatMap(
+const selected = ["phish", "documents-vs-apps", "graphql", "safari-vc"].flatMap(
   (slug) => all.filter((p) => p.permalink === slug),
 );
 ---
@@ -16,10 +16,10 @@ const selected = ["reblogging", "phish", "generalism", "reading"].flatMap(
 <Layout>
   <div class="intro">
     <div>
-      <h1>Bryan Irace</h1>
+      <h1>Hi, I’m Bryan</h1>
       <p>
-        I’m Bryan—a software developer from NY, currently working at{" "}
-        <a href="https://stripe.com">Stripe</a>.
+        Software developer from NY, currently working at{" "}
+        <a href="https://stripe.com">Stripe</a>
       </p>
     </div>
     <Skyline />

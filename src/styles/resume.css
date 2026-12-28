@@ -43,15 +43,13 @@ h1 {
   display: flex;
   justify-content: center;
   white-space: nowrap;
+  gap: clamp(4px, 1.5vw, 14px);
   margin: 14px 0 32px;
   font-size: 14px;
   line-height: 1.4;
 }
-.contact > * {
-  padding: 0 14px;
-}
-.contact > * + * {
-  border-left: 1px solid #a1a6ab;
+.contact [aria-hidden] {
+  color: #757a80;
 }
 a {
   color: #19a974;
@@ -71,10 +69,6 @@ h2 {
 h2 img {
   object-fit: contain;
   border-radius: 5px;
-}
-h2 .wordmark {
-  width: auto;
-  border-radius: 0;
 }
 section {
   scroll-margin-top: 20px;
@@ -123,12 +117,13 @@ ul + p {
   height: auto;
   border-radius: 4px;
 }
-.testimonial {
-  border-left: 3px solid #635bff;
+.testimonial blockquote {
+  margin: 0;
+  border-left: 3px solid #533afd;
   padding-left: 16px;
 }
-.testimonial blockquote {
-  margin: 0 0 5px;
+.testimonial p {
+  margin-bottom: 5px;
   font-size: 16px;
 }
 .launch {
@@ -179,15 +174,6 @@ ul + p {
     margin-inline: -12px;
     font-size: clamp(12px, 3.35vw, 14px);
   }
-  .contact > * {
-    padding: 0 1.6vw;
-  }
-  .contact > :first-child {
-    padding-left: 0;
-  }
-  .contact > :last-child {
-    padding-right: 0;
-  }
   h3 {
     flex-direction: column;
   }
@@ -199,9 +185,8 @@ ul + p {
     gap: 6px;
     font-size: 14px;
   }
-  .contact > * {
-    padding: 0;
-    border: 0;
+  .contact [aria-hidden] {
+    display: none;
   }
 }
 @media print {

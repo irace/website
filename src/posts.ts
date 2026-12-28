@@ -23,7 +23,7 @@ export async function posts({ includeHidden = false } = {}) {
           img.attr({ width: String(size.width), height: String(size.height) });
         else img.css("aspect-ratio", "auto " + size.width + "/" + size.height);
       });
-      // Use the authored tweet text and links without injecting resizable widgets.
+      // Replace legacy per-tweet scripts with one HTTPS loader per page.
       $('script[src*="platform.twitter.com/widgets.js"]').remove();
       // Preserve Jekyll footnote targets and return links, including repeated references.
       $('[id],[href^="#"]').each((_, el) => {

@@ -2,8 +2,7 @@
 type: experience
 name: Stripe
 anchor: stripe
-logo: /images/resume/stripe-wordmark.svg
-wordmark: true
+logo: /images/resume/stripe-parallelogram.svg
 order: 1
 testimonial:
   quote: https://t.co/kyyR23euxu is underrated. Great consumer experience and measurably increases revenue for merchants.

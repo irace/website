@@ -1,4 +1,5 @@
 ---
+import Tweets from "../components/Tweets.astro";
 import serif from "@fontsource-variable/source-serif-4/files/source-serif-4-latin-wght-normal.woff2?url";
 import "../styles/fonts.css";
 import "../styles/global.css";
@@ -61,7 +62,6 @@ const canonical = new URL(path, Astro.site);
     <header>
       <a class="home" href="/" aria-label="Bryan Irace home">
         <img src="/public/bryan.png" alt="" width="40" height="40" />
-        {title && "Bryan Irace"}
       </a>
       <nav>
         {Object.entries({
@@ -98,5 +98,6 @@ const canonical = new URL(path, Astro.site);
       </a>
       .
     </footer>
+    <Tweets />
   </body>
 </html>

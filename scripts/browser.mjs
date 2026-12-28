@@ -88,6 +88,17 @@ try {
           .map((i) => i.src),
       );
       assert.deepEqual(missing, [], path);
+      // External requests are blocked, so the fallback must remain readable.
+      const tweets = page.locator("blockquote.twitter-tweet");
+      const hasTweets = (await tweets.count()) > 0;
+      assert.equal(
+        await page
+          .locator('script[src="https://platform.twitter.com/widgets.js"]')
+          .count(),
+        Number(hasTweets),
+        path,
+      );
+      if (hasTweets) assert.ok(await tweets.first().isVisible(), path);
       if (samples.includes(path)) {
         if (path === "/resume/") {
           assert.equal(await page.locator("nav,footer").count(), 0);

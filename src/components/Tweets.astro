@@ -1,0 +1,26 @@
+<script is:inline>
+  const tweets = document.querySelectorAll("blockquote.twitter-tweet");
+  if (tweets.length) {
+    const theme = matchMedia("(prefers-color-scheme: dark)").matches
+      ? "dark"
+      : "light";
+    for (const tweet of tweets) {
+      tweet.dataset.theme = theme;
+      tweet.dataset.align = "center";
+      tweet.dataset.dnt = "true";
+    }
+    const widgets = document.createElement("script");
+    widgets.src = "https://platform.twitter.com/widgets.js";
+    widgets.async = true;
+    document.body.append(widgets);
+  }
+</script>
+
+<style is:global>
+  /* X leaves the original quote beside its error frame for unavailable tweets. */
+  .twitter-tweet-rendered:has(+ blockquote.twitter-tweet) {
+    height: 0;
+    overflow: hidden;
+    margin: 0 !important;
+  }
+</style>
