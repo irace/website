@@ -25,6 +25,7 @@ const resume = defineCollection({
       name: z.string(),
       anchor: z.string(),
       logo: z.string(),
+      wordmark: z.boolean().default(false),
       order: z.number(),
       testimonial: z
         .object({

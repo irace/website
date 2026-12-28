@@ -29,7 +29,6 @@ main {
 h1,
 h2,
 h3,
-h4,
 p,
 ul {
   margin: 0;
@@ -55,24 +54,13 @@ h1 {
   border-left: 1px solid #a1a6ab;
 }
 a {
-  color: #234865;
+  color: #19a974;
   text-underline-offset: 2px;
-  text-decoration-color: #9eafbc;
 }
 a:hover {
   color: black;
-  text-decoration-color: currentColor;
 }
 h2 {
-  font-size: 14px;
-  line-height: 1.4;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  border-bottom: 1.5px solid;
-  margin: 44px 0 22px;
-  padding-bottom: 5px;
-}
-h3 {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -80,14 +68,19 @@ h3 {
   line-height: 1.25;
   margin: 0 0 9px;
 }
-h3 img {
+h2 img {
   object-fit: contain;
   border-radius: 5px;
 }
-section + section {
+h2 .wordmark {
+  width: auto;
+  border-radius: 0;
+}
+section {
+  scroll-margin-top: 20px;
   margin-top: 52px;
 }
-h4 {
+h3 {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
@@ -97,10 +90,10 @@ h4 {
   font-size: 17px;
   font-weight: 600;
 }
-h3 + h4 {
+h2 + h3 {
   margin-top: 0;
 }
-h4 span {
+h3 span {
   font-weight: 400;
   font-size: 14px;
   line-height: 1.4;
@@ -118,9 +111,6 @@ p + p,
 p + ul,
 ul + p {
   margin-top: 0.65em;
-}
-section {
-  scroll-margin-top: 20px;
 }
 .sample {
   margin: 20px 0 0;
@@ -198,7 +188,7 @@ section {
   .contact > :last-child {
     padding-right: 0;
   }
-  h4 {
+  h3 {
     flex-direction: column;
   }
 }
@@ -240,32 +230,26 @@ section {
     margin: 4pt 0 10pt;
   }
   h2 {
-    font-size: 10pt;
-    margin: 12pt 0 8pt;
-    padding-bottom: 2pt;
-  }
-  h3 {
     font-size: 14pt;
     margin-bottom: 3pt;
   }
-  h3 img {
+  h2 img {
     width: 17pt;
     height: 17pt;
     border-radius: 2pt;
   }
-  h4 {
+  h3 {
     font-size: 11pt;
     margin: 7pt 0 3pt;
   }
-  h4 span {
+  h3 span {
     font-size: 9pt;
   }
   h2,
-  h3,
-  h4 {
+  h3 {
     break-after: avoid;
   }
-  section + section {
+  section {
     margin-top: 12pt;
   }
   li {

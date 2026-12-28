@@ -97,14 +97,20 @@ try {
               nodes.map((node) => node.getBoundingClientRect().top),
             );
           assert.equal(new Set(tops).size, 1, "Résumé contact row wrapped");
-          assert.equal(
-            await page
-              .locator("h2")
-              .first()
-              .innerText()
-              .then((t) => t.toLowerCase()),
-            "experience",
-          );
+          assert.equal(await page.locator("h2").count(), 5);
+          for (const name of ["Stripe", "Prefer"]) {
+            const heading = page.getByRole("heading", {
+              name,
+              level: 2,
+              exact: true,
+            });
+            assert.ok(
+              await heading
+                .locator("img")
+                .evaluate((img) => img.naturalWidth > 0),
+              name,
+            );
+          }
         } else {
           const nav = await page.locator("header nav").boundingBox();
           navPosition ??= nav.x;
