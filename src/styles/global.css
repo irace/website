@@ -8,6 +8,7 @@
   --quiet: #626a78;
   --rule: #dfdfda;
   --accent: #285cba;
+  --highlight: #f4e7c0;
   --serif: "Source Serif 4 Variable", Georgia, serif;
 }
 @media (prefers-color-scheme: dark) {
@@ -17,7 +18,12 @@
     --quiet: #b3bac7;
     --rule: #353c47;
     --accent: #92bcff;
+    --highlight: #49402f;
   }
+}
+mark {
+  color: inherit;
+  background-color: var(--highlight);
 }
 body {
   max-width: 824px;
