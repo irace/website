@@ -25,7 +25,9 @@ Preview changes with `pnpm dev` at `/resume/`. The layout lives in [resume.astro
 
 ## Publishing
 
-The workflow checks pull requests. Before merging the migration, switch the Pages source from branch publishing to GitHub Actions and verify the custom domain. The source tree is no longer a Jekyll site. Run “Check and publish site” manually from master with publishing enabled when ready. Keep the previous deployment available until live routes and feeds have been checked.
+Every push to `master` runs `pnpm check` in GitHub Actions and publishes `dist/` to [irace.me](https://irace.me/) through GitHub Pages if the checks pass. Pull requests run the checks without publishing. Keep the Pages source set to GitHub Actions.
+
+To rebuild manually, run [Check and publish site](https://github.com/irace/website/actions/workflows/pages.yml) on `master` and enable publishing. Leave publishing unchecked for a dry run.
 
 ## Compatibility
 
